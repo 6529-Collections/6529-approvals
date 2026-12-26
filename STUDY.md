@@ -2,11 +2,14 @@
 
 **Where it stands (10 December 2026).** Two versions of the contract run on Sepolia for testing.
 The first has been at `0x9B34487efDC7796998AB13635B832dD83b2b6b5E` since 30 November 2026 and
-stays there as history. This one, the second, has been at
+stays there as history. The second, built from the MIT source, has been at
 `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` since 10 December 2026.
 Neither is on Ethereum mainnet. The 6529 chain reads neither yet: its reader is
 being built against the second. The chain's rule for which approvals count is proposed below and
 not adopted yet.
+
+The Apache 2.0 build in this repository has no deployment. To reproduce the second version
+on Sepolia, use the source linked in the [deployment record](docs/deployments.md).
 
 ## What it is for
 
