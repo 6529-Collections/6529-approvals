@@ -378,11 +378,14 @@ records intact. Follow the format
 [`deployments/README.md`](../deployments/README.md) gives, and add the network to
 [deployments.md](deployments.md). Write what you did, not what the steps say: which endpoint
 each check read through, whether there was a release record, and any step you did not run. On
-Sepolia, write the Transaction Builder files for the deployed address and commit them with the
-record:
+Sepolia, point `SEPOLIA_RECORD` in `tools/make_tx_builder.py` at the new record.
+Follow the [development checklist](development.md#changing-the-contract) to update the tests.
+Write the Transaction Builder files for the deployed address, check them against the record
+and commit them together.
 
 ```bash
 python tools/make_tx_builder.py --address $APPROVED_ADDRESS
+python tools/make_tx_builder.py --check
 ```
 
 `python tools/check_addresses.py` then reads five documents: `docs/deploying.md`,
