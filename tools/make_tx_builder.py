@@ -33,6 +33,7 @@ OUT = ROOT / "testing" / "transaction-builder"
 CREATE2_DEPLOYER = "0x4e59b44847b379578588920cA78FbF26c0B4956C"
 SALT_NAME = "6529chain.approvals.v2"
 SEPOLIA = "11155111"
+SEPOLIA_RECORD = ROOT / "deployments" / "sepolia-v2.json"
 # Fixed so that the same inputs always write the same bytes: 2026-11-29T00:00:00Z in milliseconds.
 CREATED_AT = 1795910400000
 # The builder writes its own release here on export. It is a label; the builder reads the
@@ -159,7 +160,7 @@ def target(chain_id: str, address: str | None, salt_name: str | None) -> str:
         return predict(salt_name)
     if chain_id != SEPOLIA:
         raise SystemExit("provide --address or --salt-name for a network other than Sepolia")
-    record = json.loads((ROOT / "deployments" / "sepolia-v2.json").read_text(encoding="utf-8"))
+    record = json.loads(SEPOLIA_RECORD.read_text(encoding="utf-8"))
     if str(record["chainId"]) != chain_id:
         raise SystemExit("the deployment record does not match Sepolia")
     return checksum_address(record["address"])
