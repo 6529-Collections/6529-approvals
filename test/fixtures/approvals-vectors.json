@@ -34,10 +34,10 @@
     }
   ],
   "emitter": {
-    "address": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+    "address": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
     "how": "CREATE2 through 0x4e59b44847b379578588920ca78fbf26c0b4956c with salt keccak256('6529chain.approvals.v2')",
     "salt": "0x66761a969285b0fe364b1b24a5abae9786a167a47ef141167c8f774b183b98a0",
-    "initCodeHash": "0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d"
+    "initCodeHash": "0xf81ecdb48876b1afcca4bce265f38eef2cb745e4e61d3b9d724de5be28b13412"
   },
   "logIndexes": "logIndexInReceipt is the log's place in its own receipt, which eth_log's logPos takes; each case is a lone approval in its own transaction, so it is 0. logIndexInBlock depends on the block's other transactions; test/fixtures/approvals-placement.json gives both indexes from real blocks.",
   "signersHashCases": [
@@ -287,7 +287,7 @@
   "handlerMustSkip": [
     {
       "why": "data is empty",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -298,7 +298,7 @@
     },
     {
       "why": "data of two words",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -309,7 +309,7 @@
     },
     {
       "why": "code facts with a bit set above bit 55",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -320,7 +320,7 @@
     },
     {
       "why": "code facts with a length of zero and a non-zero prefix",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -331,7 +331,7 @@
     },
     {
       "why": "code facts with a length of one and a non-zero second prefix byte",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -342,7 +342,7 @@
     },
     {
       "why": "code facts with a length of one and a non-zero third prefix byte",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -353,7 +353,7 @@
     },
     {
       "why": "code facts with a length of two and a non-zero third prefix byte",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -364,7 +364,7 @@
     },
     {
       "why": "three topics",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -374,7 +374,7 @@
     },
     {
       "why": "five topics",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -386,7 +386,7 @@
     },
     {
       "why": "the first version's event, with three topics after its own first topic and no data",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0xbd9189285dd46303d473d615ccdbe081a34d3524861c59e294f002a06cb5c889",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -397,7 +397,7 @@
     },
     {
       "why": "another event's first topic",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0xe61dfe69f5f8bcb164eb272fa83698f7677181c3215df991534fb076dbe6be05",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -408,7 +408,7 @@
     },
     {
       "why": "another network's id",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -419,7 +419,7 @@
     },
     {
       "why": "a wallet word with a non-zero high byte",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x01000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -430,7 +430,7 @@
     },
     {
       "why": "the zero wallet",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -441,7 +441,7 @@
     },
     {
       "why": "a zero changeId",
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "topics": [
         "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
         "0x00000000000000000000000038f1de86cf679faf3f0e949ea8964b47df7043e6",
@@ -482,7 +482,7 @@
         "2": "0x105025d43bddf2e48fc9a54d23fe4dc64cb07de603d1f64258948ae895652761",
         "3": "0x4ed2de5007a621f1f71e85dc1ac46ee2309ebd84398821bf37524c0688e4208b"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x",
       "callerCodeFacts": 0,
       "topics": [
@@ -517,7 +517,7 @@
         "2": "0xf4eafaf56bcdad99b76e413018924a02feebc50a7488de684b7425c73d09b418",
         "3": "0x102b792ae08f83c2ccba740b781900410d9e8ae388991ed8c95493da43e506b0"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x00",
       "callerCodeFacts": 16777216,
       "topics": [
@@ -552,7 +552,7 @@
         "2": "0x31e4796e812079dba0b78028a7f61dc2140eeb3d97610015d20ade6bd397d783",
         "3": "0xa8a0c200540ee28c950b5ce1d2b40209673c9fbc1f9d14af930f585217b17c3a"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0xef0100343d338a2e14b0551bded0298798ded39fcd3ffc",
       "callerCodeFacts": 401539328,
       "topics": [
@@ -587,7 +587,7 @@
         "2": "0x5ebae9a713236d81c6c38f83e3c94a6e8be2f0b22e85f9e2591c0c6079404851",
         "3": "0xceb12d1f0732a631497a4c043e509c3a94e6faed4e8eebfddb051ddc250dc6ec"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x608060405273ffffffffffffffffffffffffffffffffffffffff600054167fa619486e0000000000000000000000000000000000000000000000000000000060003514156050578060005260206000f35b3660008037600080366000845af43d6000803e60008114156070573d6000fd5b3d6000f3fea264697066735822122003d1488ee65e08fa41e58e888a9865554c535f2c77126a82cb4c0f917f31441364736f6c63430007060033",
       "callerCodeFacts": 2875228256,
       "topics": [
@@ -620,7 +620,7 @@
         "1": "0x856eb0bd3fb2cd6f9bf2878031c49c3dfa22fc1a77441c215c8ce7c21cf3af18",
         "3": "0x291ebc26d4b490cfe192ef85e7656b41b2d0c3c880a8785f107a54bf9e58ba3d"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x00",
       "callerCodeFacts": 16777216,
       "topics": [
@@ -653,7 +653,7 @@
         "1": "0x02a0f2d2b92e1b8c9cc103818a30b344401fce2fb233101610dfdd1a24afee09",
         "3": "0x77e52885b690ab0d0d7a7d122bdd613974b18af78e70f5831809d58d11141981"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0xef0100343d338a2e14b0551bded0298798ded39fcd3ffc",
       "callerCodeFacts": 401539328,
       "topics": [
@@ -686,7 +686,7 @@
         "1": "0x06cc8c01650493320f1197e2cbd0bc58e1cdc3689bf0785d120561d4277aeabc",
         "3": "0x259a09b1a8518b13c737808a5c8f4c68e23a405b571491cccb4773a684be8d8f"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x608060405273ffffffffffffffffffffffffffffffffffffffff600054167fa619486e0000000000000000000000000000000000000000000000000000000060003514156050578060005260206000f35b3660008037600080366000845af43d6000803e60008114156070573d6000fd5b3d6000f3fea264697066735822122003d1488ee65e08fa41e58e888a9865554c535f2c77126a82cb4c0f917f31441364736f6c63430007060033",
       "callerCodeFacts": 2875228256,
       "topics": [
@@ -719,7 +719,7 @@
         "1": "0xf4e37c57d9b09490c950f096261c84fc1084868d09d216c3d5dad83432ce7edb",
         "3": "0xa026df20f9c249b120f88de5c490264a6b16e4dd9e0ac64439153a35877b0e69"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x",
       "callerCodeFacts": 0,
       "topics": [
@@ -752,7 +752,7 @@
         "1": "0x856eb0bd3fb2cd6f9bf2878031c49c3dfa22fc1a77441c215c8ce7c21cf3af18",
         "2": "0xe593ccea090326153a84bbd0ffca7f7263481f68cc1bfb000ef15d3ae083b540"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0xef0100343d338a2e14b0551bded0298798ded39fcd3ffc",
       "callerCodeFacts": 401539328,
       "topics": [
@@ -785,7 +785,7 @@
         "1": "0x02a0f2d2b92e1b8c9cc103818a30b344401fce2fb233101610dfdd1a24afee09",
         "2": "0x7914ba2a29bf8f0d49a57b128b7f0cce6475f0bdd7b8247267d4516450d53434"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x608060405273ffffffffffffffffffffffffffffffffffffffff600054167fa619486e0000000000000000000000000000000000000000000000000000000060003514156050578060005260206000f35b3660008037600080366000845af43d6000803e60008114156070573d6000fd5b3d6000f3fea264697066735822122003d1488ee65e08fa41e58e888a9865554c535f2c77126a82cb4c0f917f31441364736f6c63430007060033",
       "callerCodeFacts": 2875228256,
       "topics": [
@@ -818,7 +818,7 @@
         "1": "0x06cc8c01650493320f1197e2cbd0bc58e1cdc3689bf0785d120561d4277aeabc",
         "2": "0x26b3c74ec213aef694b9cd8cc37e665953037a9a1006386825f618910021a059"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x",
       "callerCodeFacts": 0,
       "topics": [
@@ -851,7 +851,7 @@
         "1": "0xf4e37c57d9b09490c950f096261c84fc1084868d09d216c3d5dad83432ce7edb",
         "2": "0x71f6757ac905924b2886218f10d6dd1697def14d2b13ccffbba90f67d4b2fa4e"
       },
-      "emitter": "0x9636a7bd8fa653d9cb1a718b7ccceeb97215603e",
+      "emitter": "0x702b2e9c58aa099b57b3efe08e369deff33abee2",
       "callerCode": "0x00",
       "callerCodeFacts": 16777216,
       "topics": [

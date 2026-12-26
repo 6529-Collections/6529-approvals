@@ -32,6 +32,19 @@ import check_mutants  # noqa: E402
 import check_slither  # noqa: E402
 import prove_runtime  # noqa: E402
 import live_check  # noqa: E402
+import make_tx_builder  # noqa: E402
+
+
+class BuilderTargetTest(unittest.TestCase):
+    def test_sepolia_uses_the_record_and_prediction_is_explicit(self) -> None:
+        deployed = make_tx_builder.target("11155111", None, None)
+        self.assertEqual(deployed, "0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e")
+        predicted = make_tx_builder.target("11155111", None, make_tx_builder.SALT_NAME)
+        self.assertEqual(predicted, "0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2")
+        self.assertEqual(make_tx_builder.target("1", deployed, None), deployed)
+        with self.assertRaisesRegex(SystemExit, "provide --address"):
+            make_tx_builder.target("1", None, None)
+
 
 SOURCE = """contract C {
     function f(uint256 x) external {

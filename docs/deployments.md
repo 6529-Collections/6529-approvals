@@ -1,15 +1,16 @@
 # Deployments
 
-6529 Approvals runs on Sepolia, for testing. The current build, version 2, is there since 10
-December 2026. Version 1 is there since 30 November 2026 and stays as history. Neither is deployed
-on Ethereum mainnet, and the 6529 chain reads no approvals from Ethereum yet.
+Version 2 of 6529 Approvals has run on Sepolia since 10 December 2026
+and version 1 since 30 November 2026. Neither runs on Ethereum mainnet. The 6529 chain
+reads no approvals from Ethereum yet.
 
-The commits named here belong to the development record, which is not published: see
-[the reviews page](security/reviews.md).
+The commits in the deployment records come from the [unpublished development history](security/reviews.md).
+To reproduce Sepolia v2, use the [public source before the license change](https://github.com/6529-Collections/6529chain-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1).
 
 ## Where the current build goes
 
-The current build deploys to the address below on every chain where the CREATE2 deployer
+The Apache 2.0 build has no deployment. Changing the SPDX line changes the compiler metadata,
+init code hash, CREATE2 address and code hash. The address below is a prediction for chains where the CREATE2 deployer
 `0x4e59b44847b379578588920cA78FbF26c0B4956C` has its canonical code. It uses one salt name on
 every network, so Sepolia and Ethereum mainnet get the same address and code hash. Anyone can
 compute these values from the source with step 3 of
@@ -18,20 +19,20 @@ compute these values from the source with step 3 of
 | | |
 | --- | --- |
 | Build | `src/Approvals.sol` with the settings in `foundry.toml`, as [`test/snapshots/Approvals.code.json`](../test/snapshots/Approvals.code.json) records it |
-| Init code hash | `0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d` |
+| Init code hash | `0xf81ecdb48876b1afcca4bce265f38eef2cb745e4e61d3b9d724de5be28b13412` |
 | Salt | `keccak256("6529chain.approvals.v2")`, `0x66761a969285b0fe364b1b24a5abae9786a167a47ef141167c8f774b183b98a0` |
-| Address | `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` |
-| Code hash | `0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff` |
-| Sepolia | Deployed at block 12,310,538; see below |
+| Address | `0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2` |
+| Code hash | `0x44c221858c8e0e28bf72f1fe471482234410fc5f5833eb6b0c28dc07ae165f39` |
+| Sepolia | Not deployed. [Version 2](#sepolia-version-2) uses the earlier MIT source. |
 | Ethereum mainnet | Not deployed |
 
 At a release tag, this table is the published copy of these values. An operator reads it on GitHub
 at the tag and checks it against the release record before deploying.
 
 A change to the source, the compiler or its settings changes the init code, and so the address and
-the code hash. Three checks then fail until the copies are brought up to date:
-`test/Deploy.t.sol` until its constants are, `python tools/check_addresses.py` until the documents
-are, and `python tools/make_tx_builder.py --check` until the Transaction Builder files are.
+the code hash. `test/Deploy.t.sol` checks the build against its constants.
+`python tools/check_addresses.py` checks the documents. The Transaction Builder
+files follow the recorded Sepolia deployment until a new one replaces it.
 
 Each deployment adds a record to [`deployments/`](../deployments/README.md) and a section here
 with the chain, the address, the code hash, the transaction, the block, and the source

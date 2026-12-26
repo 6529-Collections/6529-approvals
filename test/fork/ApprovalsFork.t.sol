@@ -69,7 +69,7 @@ interface IMultiSendCallOnly {
 /// not Sepolia's gas.
 contract ApprovalsForkTest is Base {
     address internal constant DEPLOYED = 0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e;
-    /// @dev extcodehash of DEPLOYED, from deployments/sepolia-v2.json and test/snapshots/.
+    /// @dev extcodehash of DEPLOYED, from deployments/sepolia-v2.json before the license change.
     bytes32 internal constant CODE_HASH = 0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff;
     /// @dev The code facts of a Safe v1.4.1 proxy as Safe's factory deploys it: 171 bytes that
     /// begin 0x608060.

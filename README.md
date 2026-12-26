@@ -36,14 +36,19 @@ approval's record to the chain, and it counts from then, about 15 to 30 minutes 
 Ethereum transaction ([STUDY.md](STUDY.md#how-a-safe-uses-it)). An approval names one action on
 one 6529 network, so it cannot be replayed as another action or on another network.
 
-**Status.** The first version, v1, has been on Sepolia for testing since 30 November 2026. This
-version, v2, has been there since 10 December 2026, at
+**Status.** The first version, v1, has been on Sepolia for testing since 30 November 2026.
+Version 2 has been there since 10 December 2026, at
 `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` ([docs/deployments.md](docs/deployments.md)). Neither
 is on Ethereum mainnet, where 6529 deploys it itself. Reviewers that wrote none of the code have
 reviewed the contract. Each was given the code and the design, not the authors' conclusions.
 [docs/security/reviews.md](docs/security/reviews.md) lists each review and its report. The contract
 has had no external audit. The 6529 chain does not read it yet: its reader is being built against
-this version.
+Sepolia v2.
+
+**The Apache 2.0 build has no deployment.** Its source differs from Sepolia v2 only
+in the license identifier. The compiler includes this change in its metadata, so
+the [predicted address and code hash](docs/deployments.md#where-the-current-build-goes)
+also change. The [Safe test files](TESTING.md) still target Sepolia v2.
 
 ## The contract
 
@@ -114,6 +119,4 @@ off ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 This project uses the [Apache License, Version 2.0](LICENSE). The
 [original MIT license and copyright notice](licenses/MIT.txt) still apply to
-material published under MIT, including [Approvals.sol](src/Approvals.sol).
-The deployed contract's source retains its MIT identifier because even a comment
-changes the [code hash and deployment address](DESIGN-NOTES.md).
+material previously published under MIT.

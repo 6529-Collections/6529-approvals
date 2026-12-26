@@ -471,8 +471,9 @@ deployed code, whose cost is what the [gas snapshot](#gas-snapshot) says. It is 
 build can add and still pass the proof, and the gas snapshot shows such a build.
 
 CI proves the build, with the CREATE2 address written at its immutable, in the Format, build,
-test and snapshots job. The unit tests prove `test/fixtures/approvals-runtime.hex`, the deployed
-runtime, whose hash they check against the deployment record. They plant one bug at a time in it,
+test and snapshots job. The unit tests prove `test/fixtures/approvals-runtime.hex`, the Sepolia
+v2 runtime, whose hash they check against the deployment record. It differs from the Apache 2.0
+build in the embedded address and compiler metadata. They plant one bug at a time in it,
 or in a hand-assembled program, and each fails the proof with its own message:
 
 | Bug planted in the bytecode | Failure |
