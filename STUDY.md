@@ -125,9 +125,10 @@ that the log's address is this contract, since any contract can emit an event wi
 topics. One wallet, network and `changeId` have at most two events: one from a call made with
 code and one from a call made without.
 
-`test/fixtures/approvals-vectors.json` gives the exact bytes. The placement fixture's block comes
-from Anvil, whose header has the 21 fields of Prague and Osaka; Sepolia's headers have 23 since the
-Amsterdam fork, so the chain's decoder of a proven header must take both.
+Use the [pinned fixtures for Sepolia v2](README.md#6529-approvals) when testing the chain reader.
+The vectors in this checkout use the Apache build's address. The placement fixture
+uses an Anvil block with the 21 header fields of Prague and Osaka. Since the Amsterdam
+fork, Sepolia headers have 23 fields. The chain's decoder must accept both formats.
 
 ## How a Safe uses it
 

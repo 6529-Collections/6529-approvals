@@ -1,5 +1,5 @@
 {
-  "description": "Two transactions in one real block of a local Anvil node: where each Approved log sits, by its index in the block (on_event's logIndex) and its place in its own receipt (eth_log's logPos), and an EIP-1186 proof of each stored word at that block. Written by tools/make_placement.py; every address is test data.",
+  "description": "Apache build, undeployed. For Sepolia v2 use commit 39f0cddef103be7d30fa92982cfefbcb76d502d1. Two transactions in one real block of a local Anvil node: where each Approved log sits, by its index in the block (on_event's logIndex) and its place in its own receipt (eth_log's logPos), and an EIP-1186 proof of each stored word at that block. Written by tools/make_placement.py; every address is test data.",
   "node": "anvil/v1.7.1",
   "chainId": 31337,
   "networkId": "0xf2da16732d8b1807cf341522824d9942be9c3d21def66ac1ee79610191c7dedf",
