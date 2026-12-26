@@ -14,6 +14,13 @@ it with the Transaction Builder files and the update to `docs/deployments.md`. K
 operator wrote. Add a later fact, such as an Etherscan verification, as a new field in a commit of
 its own, with its date.
 
+## Public repository
+
+On 26 December 2026 the public repository moved to
+[6529-Collections/6529-approvals](https://github.com/6529-Collections/6529-approvals).
+Both Sepolia records retain the repository name the operator recorded at deployment.
+Their `contract.tagCommit` values belong to the unpublished development history.
+
 ## What a record holds
 
 A record holds two kinds of fact. Chain facts, such as the address, the code hash, the transaction

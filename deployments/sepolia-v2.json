@@ -3,7 +3,7 @@
   "chainId": 11155111,
   "chain": "Sepolia",
   "contract": {
-    "repository": "6529-Collections/6529-approvals",
+    "repository": "6529-Collections/6529chain-approvals",
     "tag": null,
     "tagCommit": "ae330e0ee989ed8d08949ff93db42fcdaa8c4852",
     "compiler": "0.8.37+commit.f401782d",
