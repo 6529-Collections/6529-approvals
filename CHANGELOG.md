@@ -10,7 +10,7 @@ code hash of a release is in `test/snapshots/Approvals.code.json` at its tag.
 - The repository now uses the [Apache License, Version 2.0](README.md#license).
   The contract's SPDX line changes the build's metadata and [predicted address](docs/deployments.md).
   Both Sepolia deployments remain unchanged.
-- For Sepolia v2, use the [fixtures at commit 39f0cdd](https://github.com/6529-Collections/6529chain-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures).
+- For Sepolia v2, use the [fixtures at commit 39f0cdd](https://github.com/6529-Collections/6529-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures).
   The vectors and placement fixture on `main` use the undeployed Apache build's address.
 
 ## Version 2 (v2.0.0)

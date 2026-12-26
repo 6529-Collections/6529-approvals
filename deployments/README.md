@@ -69,7 +69,7 @@ hex with `0x`.
   "chainId": 11155111,
   "chain": "Sepolia",
   "contract": {
-    "repository": "6529-Collections/6529chain-approvals",
+    "repository": "6529-Collections/6529-approvals",
     "tag": "TAG",
     "tagCommit": "FULL COMMIT HASH",
     "compiler": "0.8.37+commit.f401782d",
@@ -85,7 +85,7 @@ hex with `0x`.
     "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
     "salt": "0x66761a969285b0fe364b1b24a5abae9786a167a47ef141167c8f774b183b98a0",
     "saltName": "6529chain.approvals.v2",
-    "releaseRecord": "https://github.com/6529-Collections/6529chain-approvals/releases/tag/TAG",
+    "releaseRecord": "https://github.com/6529-Collections/6529-approvals/releases/tag/TAG",
     "predictedAddress": "0x...",
     "predictedCodeHash": "0x...",
     "sender": {

@@ -39,7 +39,7 @@ On mainnet the same call costs real ether.
 ## Where the files are, and where to report
 
 The test files are in `testing/transaction-builder/` of the GitHub repository
-[6529-Collections/6529chain-approvals](https://github.com/6529-Collections/6529chain-approvals),
+[6529-Collections/6529-approvals](https://github.com/6529-Collections/6529-approvals),
 and reports go to its issues.
 
 ## What you need
@@ -267,7 +267,7 @@ approve in such a contract's name. That limit is known and described in [STUDY.m
 ## Report what you find
 
 Open an issue at
-[github.com/6529-Collections/6529chain-approvals/issues](https://github.com/6529-Collections/6529chain-approvals/issues)
+[github.com/6529-Collections/6529-approvals/issues](https://github.com/6529-Collections/6529-approvals/issues)
 for anything that behaves other than described here. That includes a file the builder rejects
 and a check you were unable to make. It also includes a call that succeeded where the table above says
 it fails, and one that failed where the list above says it is recorded. Include:
