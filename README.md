@@ -112,4 +112,8 @@ off ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+This project uses the [Apache License, Version 2.0](LICENSE). The
+[original MIT license and copyright notice](licenses/MIT.txt) still apply to
+material published under MIT, including [Approvals.sol](src/Approvals.sol).
+The deployed contract's source retains its MIT identifier because even a comment
+changes the [code hash and deployment address](DESIGN-NOTES.md).

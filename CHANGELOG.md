@@ -5,6 +5,11 @@ commit `a56e2b7`, since 30 November 2026, and version 2, the build of commit `ae
 December 2026. Nothing is on Ethereum mainnet ([docs/deployments.md](docs/deployments.md)). The
 code hash of a release is in `test/snapshots/Approvals.code.json` at its tag.
 
+## Unreleased
+
+- The repository now uses the [Apache License, Version 2.0](README.md#license).
+  The deployed contract source and both Sepolia deployments remain unchanged.
+
 ## Version 2 (v2.0.0)
 
 - Each call records two facts about the caller's code, read during the call: its length and its

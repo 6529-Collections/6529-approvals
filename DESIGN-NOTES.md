@@ -116,8 +116,9 @@ lists the contract and opens contract-wallet signing. The mainnet checklist in
 8. **Names.** The contract is `Approvals`, in `src/Approvals.sol`. The mappings are the private
    `withCode` and `withoutCode`. The read function is `approved(address,bytes32,bytes32)`, as in
    the first version, where it was the mapping's own getter.
-9. **License.** MIT, as the source's SPDX line says. The SPDX line is part of the source text the
-   metadata hashes, so it is fixed with the code.
+9. **License.** The [contract source](src/Approvals.sol) retains its original MIT identifier.
+   The compiler hashes that line with the rest of the source. Changing it would change the code
+   hash and CREATE2 address. See the [repository license](README.md#license).
 
 ## How an earlier draft differs
 
