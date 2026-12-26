@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 pragma solidity 0.8.37;
 
 // Safe's own contracts, v1.4.1, from the lib/safe-smart-account submodule. They are imported by
