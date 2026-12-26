@@ -3,8 +3,8 @@
 **Where it stands (10 December 2026).** Two versions of the contract run on Sepolia for testing.
 The first has been at `0x9B34487efDC7796998AB13635B832dD83b2b6b5E` since 30 November 2026 and
 stays there as history. This one, the second, has been at
-`0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` since 10 December 2026, the address this build has on
-every network. Neither is on Ethereum mainnet. The 6529 chain reads neither yet: its reader is
+`0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` since 10 December 2026.
+Neither is on Ethereum mainnet. The 6529 chain reads neither yet: its reader is
 being built against the second. The chain's rule for which approvals count is proposed below and
 not adopted yet.
 

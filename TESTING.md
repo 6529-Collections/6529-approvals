@@ -31,8 +31,9 @@ The first version has run on Sepolia at `0x9B34487efDC7796998AB13635B832dD83b2b6
 30 November 2026. It keeps its own records, and its event has no data. Do not use it for these
 tests: a call made there records nothing in the second version.
 
-The contract has the same address on every network, Ethereum mainnet included. It is not deployed
-on mainnet. Check that Safe{Wallet} and your browser wallet show Sepolia before you sign anything.
+Use the Sepolia address above. The [Apache 2.0 build](docs/deployments.md#where-the-current-build-goes)
+predicts `0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2`, which has no deployment.
+Check that Safe{Wallet} and your browser wallet show Sepolia before you sign anything.
 On mainnet the same call costs real ether.
 
 ## Where the files are, and where to report

@@ -3,8 +3,11 @@
 Each deployment of 6529 Approvals has one record here, a JSON file named after the network and the
 version in the salt name: `sepolia-v2.json` and `mainnet-v2.json` for the build whose salt name is
 `6529chain.approvals.v2`. Sepolia has two records: [`sepolia-v2.json`](sepolia-v2.json), the
-current build, and [`sepolia-v1.json`](sepolia-v1.json), version 1, kept as history. Mainnet has
+MIT build of version 2, and [`sepolia-v1.json`](sepolia-v1.json), version 1, kept as history. Mainnet has
 none: the contract is not deployed there ([docs/deployments.md](../docs/deployments.md)).
+
+The [Apache 2.0 build](../docs/deployments.md) uses the same salt and a different address.
+It has no deployment record. Give a later deployment its own file even if it reuses a salt.
 
 The operator writes the record in step 8 of [docs/deploying.md](../docs/deploying.md) and commits
 it with the Transaction Builder files and the update to `docs/deployments.md`. Keep what the

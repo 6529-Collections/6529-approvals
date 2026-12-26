@@ -8,7 +8,8 @@ code hash of a release is in `test/snapshots/Approvals.code.json` at its tag.
 ## Unreleased
 
 - The repository now uses the [Apache License, Version 2.0](README.md#license).
-  The deployed contract source and both Sepolia deployments remain unchanged.
+  The contract's SPDX line changes the build's metadata and [predicted address](docs/deployments.md).
+  Both Sepolia deployments remain unchanged.
 
 ## Version 2 (v2.0.0)
 

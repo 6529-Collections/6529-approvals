@@ -16,9 +16,10 @@ pages name belong to that record, and the CI runs that the reviews and
 them. What a reader can check is the code. After `forge build` on this tree,
 `python tools/check_addresses.py` computes the address and the code hash that this build has
 once deployed. The check fails if a document that must give them lacks them, or if a document
-gives a value it does not know. The two values are the address and the code hash in
-[the Sepolia record](../../deployments/sepolia-v2.json), and `python tools/live_check.py`
-compares the code on Sepolia with that record.
+gives a value it does not know. The [Apache 2.0 build](../deployments.md) differs from the
+reviewed Sepolia v2 source in its SPDX line. Its address and code hash differ too.
+`python tools/live_check.py` compares the code on Sepolia with
+[the original record](../../deployments/sepolia-v2.json).
 
 | Review | Commit | Score | Report |
 | --- | --- | --- | --- |
