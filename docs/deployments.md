@@ -5,7 +5,7 @@ and version 1 since 30 November 2026. Neither runs on Ethereum mainnet. The 6529
 reads no approvals from Ethereum yet.
 
 The commits in the deployment records come from the [unpublished development history](security/reviews.md).
-To reproduce Sepolia v2, use the [public source before the license change](https://github.com/6529-Collections/6529chain-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1).
+To reproduce Sepolia v2, use the [public source before the license change](https://github.com/6529-Collections/6529-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1).
 
 ## Where the current build goes
 

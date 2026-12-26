@@ -125,7 +125,7 @@ that the log's address is this contract, since any contract can emit an event wi
 topics. One wallet, network and `changeId` have at most two events: one from a call made with
 code and one from a call made without.
 
-Use the [pinned fixtures for Sepolia v2](https://github.com/6529-Collections/6529chain-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures)
+Use the [pinned fixtures for Sepolia v2](https://github.com/6529-Collections/6529-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures)
 when testing the chain reader.
 The vectors in this checkout use the Apache build's address. The placement fixture
 uses an Anvil block with the 21 header fields of Prague and Osaka. Since the Amsterdam

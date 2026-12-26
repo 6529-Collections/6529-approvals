@@ -50,8 +50,8 @@ in the license identifier. The compiler includes this change in its metadata, so
 the [predicted address and code hash](docs/deployments.md#where-the-current-build-goes)
 also change. The [Safe test files](TESTING.md) still target Sepolia v2.
 
-For chain tests against Sepolia v2, use the pinned [event and storage vectors](https://github.com/6529-Collections/6529chain-approvals/blob/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures/approvals-vectors.json)
-and [Anvil placement fixture](https://github.com/6529-Collections/6529chain-approvals/blob/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures/approvals-placement.json).
+For chain tests against Sepolia v2, use the pinned [event and storage vectors](https://github.com/6529-Collections/6529-approvals/blob/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures/approvals-vectors.json)
+and [Anvil placement fixture](https://github.com/6529-Collections/6529-approvals/blob/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures/approvals-placement.json).
 The copies on `main` use the Apache build's predicted emitter.
 
 ## The contract
@@ -88,8 +88,8 @@ Read [STUDY.md](STUDY.md) first.
 You need [Foundry](https://getfoundry.sh) 1.7.1 and git.
 
 ```sh
-git clone --recurse-submodules https://github.com/6529-Collections/6529chain-approvals
-cd 6529chain-approvals
+git clone --recurse-submodules https://github.com/6529-Collections/6529-approvals
+cd 6529-approvals
 forge build
 forge test
 ```
