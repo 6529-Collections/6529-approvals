@@ -9,7 +9,7 @@ being built against the second. The chain's rule for which approvals count is pr
 not adopted yet.
 
 The Apache 2.0 build in this repository has no deployment. To reproduce the second version
-on Sepolia, use the source linked in the [deployment record](docs/deployments.md).
+on Sepolia, use the source linked in [docs/deployments.md](docs/deployments.md).
 
 ## What it is for
 
