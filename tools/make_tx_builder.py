@@ -5,10 +5,8 @@ with example ids that stand for no real 6529 chain action. TESTING.md explains h
 them. The files follow the Transaction Builder's batch file format, version "1.0": the layout the
 builder writes when it exports a batch, with its checksum in meta.checksum.
 
-The address defaults to the one the current build gets from the salt name, through the canonical
-CREATE2 deployer, using initCodeHash from test/snapshots/Approvals.code.json. Once the contract
-is deployed, write the files for the deployed address with --address, and check that it is the
-address in the deployment record.
+The Sepolia files default to the address in deployments/sepolia-v2.json. Use --address for
+another deployment or --salt-name to predict an address from the current build.
 
 Standard library only. Usage:
     python tools/make_tx_builder.py                     write the files
@@ -35,6 +33,7 @@ OUT = ROOT / "testing" / "transaction-builder"
 CREATE2_DEPLOYER = "0x4e59b44847b379578588920cA78FbF26c0B4956C"
 SALT_NAME = "6529chain.approvals.v2"
 SEPOLIA = "11155111"
+SEPOLIA_RECORD = ROOT / "deployments" / "sepolia-v2.json"
 # Fixed so that the same inputs always write the same bytes: 2026-11-29T00:00:00Z in milliseconds.
 CREATED_AT = 1795910400000
 # The builder writes its own release here on export. It is a label; the builder reads the
@@ -154,17 +153,31 @@ def batches(address: str, chain_id: str, network_id: str) -> dict:
     return out
 
 
+def target(chain_id: str, address: str | None, salt_name: str | None) -> str:
+    if address is not None:
+        return checksum_address(address)
+    if salt_name is not None:
+        return predict(salt_name)
+    if chain_id != SEPOLIA:
+        raise SystemExit("provide --address or --salt-name for a network other than Sepolia")
+    record = json.loads(SEPOLIA_RECORD.read_text(encoding="utf-8"))
+    if str(record["chainId"]) != chain_id:
+        raise SystemExit("the deployment record does not match Sepolia")
+    return checksum_address(record["address"])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--address", help="the approvals contract; default: the address predicted from --salt-name")
-    parser.add_argument("--salt-name", default=SALT_NAME, help=f"salt name for the prediction (default {SALT_NAME})")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--address", help="the approvals contract (default: Sepolia v2 deployment)")
+    source.add_argument("--salt-name", help="predict from the current build using this salt name")
     parser.add_argument("--chain-id", default=SEPOLIA, help=f"chain ID written in the files (default {SEPOLIA}, Sepolia)")
     parser.add_argument("--network-id", default=NETWORK_ID, help="example 6529 network id (default 0x11...11)")
     parser.add_argument("--out", type=Path, default=OUT, help="directory to write (default testing/transaction-builder)")
     parser.add_argument("--check", action="store_true", help="compare with the files instead of writing them")
     args = parser.parse_args()
 
-    address = checksum_address(args.address) if args.address else predict(args.salt_name)
+    address = target(args.chain_id, args.address, args.salt_name)
     network_id = "0x" + word(args.network_id).hex()
     if int(network_id, 16) == 0:
         raise SystemExit("the network id is zero; the contract refuses it")

@@ -87,11 +87,15 @@ code hash, the CREATE2 address and the vectors' emitter. After such a change:
    `6529chain.approvals.v2`. To set a new name, change it in `docs/deploying.md`,
    `tools/make_vectors.py`, `tools/make_tx_builder.py`, `tools/make_placement.py`,
    `test/Deploy.t.sol` and `test/Vectors.t.sol`.
-3. Run `python tools/make_vectors.py`, then `python tools/make_tx_builder.py`.
-4. Write `test/fixtures/approvals-runtime.hex` again. It is the build's runtime with the CREATE2
-   address written at its immutable, which is the code a deployment of the build holds.
-   `build_runtime()` in `tools/prove_runtime.py` returns those bytes, and the file holds them as
-   hex after `0x`.
+3. Run `python tools/make_vectors.py`. Keep the Safe files on the recorded Sepolia address.
+   Run `python tools/make_tx_builder.py --check` to verify them. After a new deployment,
+   update `SEPOLIA_RECORD` in `tools/make_tx_builder.py` and regenerate the files.
+   Check both the deployment and the
+   predicted address in `BuilderTargetTest` in `tools/test_tools.py`.
+4. Run `python tools/prove_runtime.py` on the build. The separate
+   `test/fixtures/approvals-runtime.hex` holds the deployed Sepolia code. Replace that fixture
+   only when updating the deployment record it tests. The file holds that deployment's
+   runtime as hex after `0x`. Check its hash against the record before committing.
    `tools/test_tools.py` checks the fixture's hash against the deployment record it names and
    plants its bugs at fixed offsets in the fixture, so update the record's name and the offsets.
    The bytecode proof holds each path to the reviewed runtime's counts, as above. A build whose

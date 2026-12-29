@@ -36,14 +36,23 @@ approval's record to the chain, and it counts from then, about 15 to 30 minutes 
 Ethereum transaction ([STUDY.md](STUDY.md#how-a-safe-uses-it)). An approval names one action on
 one 6529 network, so it cannot be replayed as another action or on another network.
 
-**Status.** The first version, v1, has been on Sepolia for testing since 30 November 2026. This
-version, v2, has been there since 10 December 2026, at
+**Status.** The first version, v1, has been on Sepolia for testing since 30 November 2026.
+Version 2 has been there since 10 December 2026, at
 `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` ([docs/deployments.md](docs/deployments.md)). Neither
 is on Ethereum mainnet, where 6529 deploys it itself. Reviewers that wrote none of the code have
 reviewed the contract. Each was given the code and the design, not the authors' conclusions.
 [docs/security/reviews.md](docs/security/reviews.md) lists each review and its report. The contract
 has had no external audit. The 6529 chain does not read it yet: its reader is being built against
-this version.
+Sepolia v2.
+
+**The Apache 2.0 build has no deployment.** Its source differs from Sepolia v2 only
+in the license identifier. The compiler includes this change in its metadata, so
+the [predicted address and code hash](docs/deployments.md#where-the-current-build-goes)
+also change. The [Safe test files](TESTING.md) still target Sepolia v2.
+
+For chain tests against Sepolia v2, use the pinned [event and storage vectors](https://github.com/6529-Collections/6529-approvals/blob/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures/approvals-vectors.json)
+and [Anvil placement fixture](https://github.com/6529-Collections/6529-approvals/blob/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures/approvals-placement.json).
+The copies on `main` use the Apache build's predicted emitter.
 
 ## The contract
 
@@ -81,8 +90,8 @@ Read [STUDY.md](STUDY.md) first.
 You need [Foundry](https://getfoundry.sh) 1.7.1 and git.
 
 ```sh
-git clone --recurse-submodules https://github.com/6529-Collections/6529chain-approvals
-cd 6529chain-approvals
+git clone --recurse-submodules https://github.com/6529-Collections/6529-approvals
+cd 6529-approvals
 forge build
 forge test
 ```
@@ -103,10 +112,10 @@ off ([CONTRIBUTING.md](CONTRIBUTING.md)).
 | --- | --- |
 | `src/Approvals.sol` | The contract |
 | `test/` | Forge tests; `test/safe/` runs against Safe v1.4.1's own contracts, `test/symbolic/` holds the Halmos proofs, `test/medusa/` the Medusa harness, `test/fork/` the fork tests of the Sepolia deployment |
-| `test/fixtures/approvals-vectors.json` | The exact bytes the 6529 chain checks, for the chain's own tests |
-| `test/fixtures/approvals-runtime.hex` | The deployed runtime, which the bytecode proof's tests run |
-| `test/fixtures/approvals-placement.json` | Approvals in a real block: each log's index in the block and in its receipt, and a storage proof of each word |
-| `test/snapshots/` | The reviewed build's ABI, storage layout and code hashes |
+| `test/fixtures/approvals-vectors.json` | Event and storage bytes for the Apache build |
+| `test/fixtures/approvals-runtime.hex` | Sepolia v2 runtime for the bytecode proof tests |
+| `test/fixtures/approvals-placement.json` | Log positions and storage proofs for the Apache build in a local Anvil block |
+| `test/snapshots/` | The current build's ABI, storage layout and code hashes |
 | `script/Deploy.s.sol` | The CREATE2 deployment, with its checks |
 | `testing/transaction-builder/` | Safe Transaction Builder files for testers |
 | `tools/` | Python checkers and generators, standard library only |
@@ -114,4 +123,6 @@ off ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+This project uses the [Apache License, Version 2.0](LICENSE). The
+[original MIT license and copyright notice](licenses/MIT.txt) still apply to
+material previously published under MIT.

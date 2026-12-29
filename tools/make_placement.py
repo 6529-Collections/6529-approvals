@@ -255,6 +255,7 @@ def main() -> int:
 
     out = {
         "description": (
+            "Apache build, undeployed. For Sepolia v2 use commit 39f0cddef103be7d30fa92982cfefbcb76d502d1. "
             "Two transactions in one real block of a local Anvil node: where each Approved log sits, by its "
             "index in the block (on_event's logIndex) and its place in its own receipt (eth_log's logPos), "
             "and an EIP-1186 proof of each stored word at that block. Written by tools/make_placement.py; "

@@ -8,9 +8,9 @@ below as well.
 - The repository holds one contract, `src/Approvals.sol`, its tests, its deployment script and the
   Python checkers in `tools/`. The 6529 chain's side of approvals lives in the validator repository
   and its design in the 6529 chain's specification, which is not published yet.
-- **The contract's source is fixed.** Its build, the contract's second version, runs on Sepolia at
-  `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e`, and the 6529 chain is to pin that address and code
-  hash when a release lists the contract. The first version stays on Sepolia at
+- **The contract's source is fixed.** The Apache 2.0 build has no deployment. The earlier
+  MIT build of version 2 runs on Sepolia at
+  `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e`. The first version stays on Sepolia at
   `0x9B34487efDC7796998AB13635B832dD83b2b6b5E`. Any edit to `src/`, a comment or a blank line
   included, or to the compiler settings, remappings or file paths, changes the code hash and the
   CREATE2 address. Do not make one without an issue the maintainers have agreed to;

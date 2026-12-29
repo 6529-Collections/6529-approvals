@@ -276,10 +276,10 @@ def build():
 
     return {
         "description": (
-            "The bytes the 6529 chain checks for an approval: the event's topics and data for the approvals "
-            "handler, and the storage slot and word for the route that proves the stored word. Computed by "
-            "tools/make_vectors.py from the design's formulas, and checked against the contract by "
-            "test/Vectors.t.sol. Every address, code and id is test data."
+            "Apache build, undeployed. For Sepolia v2, use Git commit 39f0cddef103be7d30fa92982cfefbcb76d502d1. "
+            "These vectors use the Apache build's predicted address as the emitter of each approval event. "
+            "tools/make_vectors.py computes them from the design formulas. test/Vectors.t.sol checks them "
+            "against the contract. All examples use test data."
         ),
         "formulas": {
             "addressWord": "12 zero bytes, then the 20-byte address",

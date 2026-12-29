@@ -471,8 +471,9 @@ deployed code, whose cost is what the [gas snapshot](#gas-snapshot) says. It is 
 build can add and still pass the proof, and the gas snapshot shows such a build.
 
 CI proves the build, with the CREATE2 address written at its immutable, in the Format, build,
-test and snapshots job. The unit tests prove `test/fixtures/approvals-runtime.hex`, the deployed
-runtime, whose hash they check against the deployment record. They plant one bug at a time in it,
+test and snapshots job. The unit tests prove `test/fixtures/approvals-runtime.hex`, the Sepolia
+v2 runtime, whose hash they check against the deployment record. It differs from the Apache 2.0
+build in the embedded address and compiler metadata. They plant one bug at a time in it,
 or in a hand-assembled program, and each fails the proof with its own message:
 
 | Bug planted in the bytecode | Failure |
@@ -917,6 +918,13 @@ python tools/live_check.py
 Every other profile leaves `test/fork/` out, so `forge test`, coverage, the snapshot and Halmos
 need no network. Repository variables `SEPOLIA_RPC_URL` and `MAINNET_RPC_URL` can name other
 endpoints for the workflow.
+
+When the default Sepolia endpoint returns no receipt for a recorded transaction, the checker
+asks `https://sepolia.drpc.org` for that receipt. It checks the second endpoint's chain ID and
+the receipt's transaction hash, block hash and success status. If neither endpoint has the
+receipt, the check fails. A receipt with no approval log fails without a second lookup.
+A custom Sepolia endpoint uses no fallback by default. Set `SEPOLIA_RECEIPTS_RPC_URL` or pass
+`--sepolia-receipts-rpc` to select a second endpoint, or pass an empty string to disable it.
 
 ## What is not tested
 

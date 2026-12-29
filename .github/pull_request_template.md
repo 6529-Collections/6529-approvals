@@ -12,6 +12,6 @@ Figures that moved in `.gas-snapshot`, and why. A changed figure updates docs/ga
 
 ## Checks
 
-- [ ] Every check in [docs/development.md](https://github.com/6529-Collections/6529chain-approvals/blob/main/docs/development.md#checks) that this change can affect passes, or its failure is pasted here
+- [ ] Every check in [docs/development.md](https://github.com/6529-Collections/6529-approvals/blob/main/docs/development.md#checks) that this change can affect passes, or its failure is pasted here
 - [ ] `6529-writer check --diff origin/main` shows no strict hit
 - [ ] Every commit is signed off (`git commit -s`, see CONTRIBUTING.md)

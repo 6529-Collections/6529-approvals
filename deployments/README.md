@@ -3,13 +3,23 @@
 Each deployment of 6529 Approvals has one record here, a JSON file named after the network and the
 version in the salt name: `sepolia-v2.json` and `mainnet-v2.json` for the build whose salt name is
 `6529chain.approvals.v2`. Sepolia has two records: [`sepolia-v2.json`](sepolia-v2.json), the
-current build, and [`sepolia-v1.json`](sepolia-v1.json), version 1, kept as history. Mainnet has
+MIT build of version 2, and [`sepolia-v1.json`](sepolia-v1.json), version 1, kept as history. Mainnet has
 none: the contract is not deployed there ([docs/deployments.md](../docs/deployments.md)).
+
+The [Apache 2.0 build](../docs/deployments.md) uses the same salt and a different address.
+It has no deployment record. Give a later deployment its own file even if it reuses a salt.
 
 The operator writes the record in step 8 of [docs/deploying.md](../docs/deploying.md) and commits
 it with the Transaction Builder files and the update to `docs/deployments.md`. Keep what the
 operator wrote. Add a later fact, such as an Etherscan verification, as a new field in a commit of
 its own, with its date.
+
+## Public repository
+
+On 26 December 2026 the public repository moved to
+[6529-Collections/6529-approvals](https://github.com/6529-Collections/6529-approvals).
+Both Sepolia records retain the repository name the operator recorded at deployment.
+Their `contract.tagCommit` values belong to the unpublished development history.
 
 ## What a record holds
 
@@ -46,6 +56,14 @@ For each call, `testCalls` holds the wallet, inputs, `changeId`, transaction, bl
 topics, data, code facts, mapping root, slot, stored word, what `approved` returns, and gas used.
 `python tools/live_check.py` compares them with the chain.
 
+The Sepolia v2 record also has `safeTests` for 24 December 2026. It lists the test Safes,
+their owners, thresholds and creation transactions, the simulation results and the two
+transactions that reverted. Match each reverted transaction to the successful call in
+`testCalls.calls` by `safeTxHash`. The Ethereum transaction hashes differ.
+
+The top-level `sourceVerification` field gives the later results and their date.
+`deployment.sourceVerification` keeps the results at deployment.
+
 ## Format
 
 The values below are placeholders, apart from the compiler settings, the runtime length, the
@@ -58,7 +76,7 @@ hex with `0x`.
   "chainId": 11155111,
   "chain": "Sepolia",
   "contract": {
-    "repository": "6529-Collections/6529chain-approvals",
+    "repository": "6529-Collections/6529-approvals",
     "tag": "TAG",
     "tagCommit": "FULL COMMIT HASH",
     "compiler": "0.8.37+commit.f401782d",
@@ -74,7 +92,7 @@ hex with `0x`.
     "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
     "salt": "0x66761a969285b0fe364b1b24a5abae9786a167a47ef141167c8f774b183b98a0",
     "saltName": "6529chain.approvals.v2",
-    "releaseRecord": "https://github.com/6529-Collections/6529chain-approvals/releases/tag/TAG",
+    "releaseRecord": "https://github.com/6529-Collections/6529-approvals/releases/tag/TAG",
     "predictedAddress": "0x...",
     "predictedCodeHash": "0x...",
     "sender": {

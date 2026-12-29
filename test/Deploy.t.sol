@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 pragma solidity 0.8.37;
 
 import {Test} from "forge-std/Test.sol";
@@ -30,9 +30,9 @@ contract DeployTest is Test {
     /// Builder files.
     bytes32 internal constant SALT_DOCUMENTED = keccak256("6529chain.approvals.v2");
     bytes32 internal constant INIT_CODE_HASH_DOCUMENTED =
-        0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d;
-    address internal constant ADDRESS_DOCUMENTED = 0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e;
-    bytes32 internal constant CODE_HASH_DOCUMENTED = 0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff;
+        0xf81ecdb48876b1afcca4bce265f38eef2cb745e4e61d3b9d724de5be28b13412;
+    address internal constant ADDRESS_DOCUMENTED = 0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2;
+    bytes32 internal constant CODE_HASH_DOCUMENTED = 0x44c221858c8e0e28bf72f1fe471482234410fc5f5833eb6b0c28dc07ae165f39;
 
     Deploy internal script;
     bytes32 internal constant SALT = keccak256("salt");

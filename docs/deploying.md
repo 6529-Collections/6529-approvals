@@ -12,9 +12,9 @@ The contract writes its own address into its code when it is deployed, so its co
 the address too. The 6529 chain pins the contract's address and code hash. Both are known before
 you deploy, and both are the same on every network for one build.
 
-Deploy on Sepolia first, then on Ethereum mainnet. The current build, version 2, was deployed on
-Sepolia on 10 December 2026, and version 1 on 30 November 2026 ([deployments.md](deployments.md)).
-Neither is on mainnet.
+Deploy on Sepolia first, then on Ethereum mainnet. The Apache 2.0 build has no deployment
+or release approval. Its address differs from [both Sepolia deployments](deployments.md).
+The examples below give the predicted values. Wait for a release record before deploying.
 
 What has been run so far:
 
@@ -25,7 +25,9 @@ What has been run so far:
   tag and no release record, so the approved values were those of the commit's own snapshots, and
   the build was the operator's checkout, not a fresh clone of a tag. Version 1's check after the
   deployment read through the endpoint that sent it. Version 2's read through a second provider.
-- Step 7, source verification, has not run.
+- On 24 December 2026, Sourcify and Blockscout verified the source of version 2 on Sepolia
+  from the Solidity standard JSON input. [The record](deployments.md#sepolia-version-2) gives
+  both results. Etherscan remains unverified.
 - No Safe has deployed the contract on a live network, and no step has run on mainnet.
 
 Each record under [`deployments/`](../deployments/README.md) says what its operator did.
@@ -92,9 +94,9 @@ Copy each value from the release record. The table gives the values for the curr
 ```bash
 CHAIN_ID=11155111
 SALT=$(cast keccak "6529chain.approvals.v2")
-APPROVED_INIT_CODE_HASH=0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d
-APPROVED_ADDRESS=0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e
-APPROVED_CODE_HASH=0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff
+APPROVED_INIT_CODE_HASH=0xf81ecdb48876b1afcca4bce265f38eef2cb745e4e61d3b9d724de5be28b13412
+APPROVED_ADDRESS=0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2
+APPROVED_CODE_HASH=0x44c221858c8e0e28bf72f1fe471482234410fc5f5833eb6b0c28dc07ae165f39
 ```
 
 | Value | Current build |
@@ -102,9 +104,9 @@ APPROVED_CODE_HASH=0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d8965
 | Chain ID | `11155111` for Sepolia, `1` for Ethereum mainnet |
 | Salt name | `6529chain.approvals.v2` |
 | Salt | `0x66761a969285b0fe364b1b24a5abae9786a167a47ef141167c8f774b183b98a0` |
-| Init code hash | `0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d` |
-| Address | `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` |
-| Code hash | `0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff` |
+| Init code hash | `0xf81ecdb48876b1afcca4bce265f38eef2cb745e4e61d3b9d724de5be28b13412` |
+| Address | `0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2` |
+| Code hash | `0x44c221858c8e0e28bf72f1fe471482234410fc5f5833eb6b0c28dc07ae165f39` |
 
 `echo $SALT` must print the salt in the table. Take the chain ID from the release record too. A
 chain ID read from the endpoint you are about to check would approve whatever chain that endpoint
@@ -127,8 +129,9 @@ Then compute the address with a second tool, from the record's init code hash:
 cast compute-address 0x4e59b44847b379578588920cA78FbF26c0B4956C --salt $SALT --init-code-hash $APPROVED_INIT_CODE_HASH
 ```
 
-It prints `Computed Address: 0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e`. The code hash is the
-reviewed runtime of `test/snapshots/Approvals.code.json` with the address written at byte 489. On
+It prints `Computed Address: 0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2`. The code hash is the
+runtime in the build with the address written at byte 489, as
+`test/snapshots/Approvals.code.json` specifies. On
 mainnet, the address and code hash must also be the ones the 6529 chain's mainnet configuration
 pins.
 
@@ -224,7 +227,7 @@ the Safe{Wallet} Transaction Builder with custom data:
 Run the dry run of step 4 first. The script makes every check, and the address of the sending
 account does not change the result. Before signing, each signer checks the target, the operation,
 the value and the data. Copy the data from the Safe screen and hash it with `cast keccak`. For the
-current build and salt it is `0xffbdbd8d84cf76995fd6c83da7dd701427d9daa4d23f7a8f86f44724169838eb`.
+current build and salt it is `0xb055561621331f7a0ff6d4d4f4eb079b9e637d080e6464523c412f4f9cfe1bc0`.
 Then run step 6.
 
 `safeTxGas` and `gasPrice` are fields of the Safe transaction the signers sign, not the fee of the
@@ -370,15 +373,19 @@ record Etherscan as not verified.
 
 ## 8. Record it
 
-Write the deployment record, `deployments/NETWORK-v2.json`, in the format
+Give each new deployment a distinct record under `deployments/`. Keep the existing Sepolia
+records intact. Follow the format
 [`deployments/README.md`](../deployments/README.md) gives, and add the network to
 [deployments.md](deployments.md). Write what you did, not what the steps say: which endpoint
 each check read through, whether there was a release record, and any step you did not run. On
-Sepolia, write the Transaction Builder files for the deployed address and commit them with the
-record:
+Sepolia, point `SEPOLIA_RECORD` in `tools/make_tx_builder.py` at the new record.
+Follow the [development checklist](development.md#changing-the-contract) to update the tests.
+Write the Transaction Builder files for the deployed address, check them against the record
+and commit them together.
 
 ```bash
 python tools/make_tx_builder.py --address $APPROVED_ADDRESS
+python tools/make_tx_builder.py --check
 ```
 
 `python tools/check_addresses.py` then reads five documents: `docs/deploying.md`,
@@ -438,5 +445,5 @@ The block number is the first block that can hold an approval.
     configuration hold one pair. The cost is that an address in test material is also the live
     mainnet address of that build; [TESTING.md](../TESTING.md) tells testers to check their
     network. The repository does not use a salt name per network. With the current build,
-    `6529chain.approvals.sepolia.v2` would give `0xBc9B9Fe234f9FAbdFB5bda3437d06336d4E2a142` and
-    `6529chain.approvals.mainnet.v2` would give `0x1D6962DD78857f4a30e31C8971e1FCD2ace25eAE`.
+    `6529chain.approvals.sepolia.v2` would give `0x23CA16030bF2c157f7F12A80B7F43A39E79Ff0e8` and
+    `6529chain.approvals.mainnet.v2` would give `0x5ED74a975a8863029Cf5C18c3704ed9086CD33a6`.

@@ -23,22 +23,23 @@ about the caller's code: its length and its first three bytes. It has run on Sep
 
 Before you start, open the address on a Sepolia block explorer, such as
 `https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e`. It must
-show a contract. Its source is not verified on the explorer yet, so the explorer shows the
-contract's code and no read or write functions. If the page shows no code, you have the wrong
-network or address: a call to an address without code succeeds and does nothing.
+show a contract. [Blockscout and Sourcify](docs/deployments.md#sepolia-version-2) verified
+the source on 24 December 2026. If the page shows no code, check the network and address.
+A call to an address without code succeeds and does nothing.
 
 The first version has run on Sepolia at `0x9B34487efDC7796998AB13635B832dD83b2b6b5E` since
 30 November 2026. It keeps its own records, and its event has no data. Do not use it for these
 tests: a call made there records nothing in the second version.
 
-The contract has the same address on every network, Ethereum mainnet included. It is not deployed
-on mainnet. Check that Safe{Wallet} and your browser wallet show Sepolia before you sign anything.
+Use the Sepolia address above. The [Apache 2.0 build](docs/deployments.md#where-the-current-build-goes)
+predicts `0x702B2E9c58AA099b57B3EfE08E369DeFf33aBEE2`, which has no deployment.
+Check that Safe{Wallet} and your browser wallet show Sepolia before you sign anything.
 On mainnet the same call costs real ether.
 
 ## Where the files are, and where to report
 
 The test files are in `testing/transaction-builder/` of the GitHub repository
-[6529-Collections/6529chain-approvals](https://github.com/6529-Collections/6529chain-approvals),
+[6529-Collections/6529-approvals](https://github.com/6529-Collections/6529-approvals),
 and reports go to its issues.
 
 ## What you need
@@ -266,7 +267,7 @@ approve in such a contract's name. That limit is known and described in [STUDY.m
 ## Report what you find
 
 Open an issue at
-[github.com/6529-Collections/6529chain-approvals/issues](https://github.com/6529-Collections/6529chain-approvals/issues)
+[github.com/6529-Collections/6529-approvals/issues](https://github.com/6529-Collections/6529-approvals/issues)
 for anything that behaves other than described here. That includes a file the builder rejects
 and a check you were unable to make. It also includes a call that succeeded where the table above says
 it fails, and one that failed where the list above says it is recorded. Include:

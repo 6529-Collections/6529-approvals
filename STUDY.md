@@ -2,11 +2,14 @@
 
 **Where it stands (10 December 2026).** Two versions of the contract run on Sepolia for testing.
 The first has been at `0x9B34487efDC7796998AB13635B832dD83b2b6b5E` since 30 November 2026 and
-stays there as history. This one, the second, has been at
-`0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` since 10 December 2026, the address this build has on
-every network. Neither is on Ethereum mainnet. The 6529 chain reads neither yet: its reader is
+stays there as history. The second, built from the MIT source, has been at
+`0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` since 10 December 2026.
+Neither is on Ethereum mainnet. The 6529 chain reads neither yet: its reader is
 being built against the second. The chain's rule for which approvals count is proposed below and
 not adopted yet.
+
+The Apache 2.0 build in this repository has no deployment. To reproduce the second version
+on Sepolia, use the source linked in [docs/deployments.md](docs/deployments.md).
 
 ## What it is for
 
@@ -125,9 +128,11 @@ that the log's address is this contract, since any contract can emit an event wi
 topics. One wallet, network and `changeId` have at most two events: one from a call made with
 code and one from a call made without.
 
-`test/fixtures/approvals-vectors.json` gives the exact bytes. The placement fixture's block comes
-from Anvil, whose header has the 21 fields of Prague and Osaka; Sepolia's headers have 23 since the
-Amsterdam fork, so the chain's decoder of a proven header must take both.
+Use the [pinned fixtures for Sepolia v2](https://github.com/6529-Collections/6529-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1/test/fixtures)
+when testing the chain reader.
+The vectors in this checkout use the Apache build's address. The placement fixture
+uses an Anvil block with the 21 header fields of Prague and Osaka. Since the Amsterdam
+fork, Sepolia headers have 23 fields. The chain's decoder must accept both formats.
 
 ## How a Safe uses it
 
