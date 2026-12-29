@@ -1,7 +1,6 @@
 # Reviewing the approvals contract
 
-Start with [STUDY.md](STUDY.md): what the contract does, who can call it, what the 6529 chain
-reads, and what could go wrong. Then read in this order.
+Start with [STUDY.md](STUDY.md): what the contract does, who can call it, what the 6529 chain reads, and what could go wrong. Then read in this order.
 
 | Read | Then check |
 | --- | --- |
@@ -20,12 +19,9 @@ reads, and what could go wrong. Then read in this order.
 | [docs/deploying.md](docs/deploying.md) and [`script/Deploy.s.sol`](script/Deploy.s.sol) | The CREATE2 deployment and its checks |
 | [SECURITY.md](SECURITY.md) | The threats and what stops each |
 
-`tools/prove_runtime.py` holds each path to the reviewed runtime's count of instructions. Its
-witnesses, concrete calls of every function, keep a path no call can take from counting as proof.
+`tools/prove_runtime.py` holds each path to the reviewed runtime's count of instructions. Its witnesses, concrete calls of every function, keep a path no call can take from counting as proof.
 
-As of 11 December 2026, the 6529 chain's specification is not published. A proposal for the
-chain's first reader describes the caller's code facts and the two mappings, and is not adopted.
-Until the chain's rules carry them, the code in `src/Approvals.sol` defines them.
+As of 11 December 2026, the 6529 chain's specification is not published. A proposal for the chain's first reader describes the caller's code facts and the two mappings, and is not adopted. Until the chain's rules carry them, the code in `src/Approvals.sol` defines them.
 
 ## Run it
 
@@ -39,5 +35,4 @@ python tools/prove_runtime.py
 
 ## Report what you find
 
-A security issue goes through [SECURITY.md](SECURITY.md). Anything else is an issue or a pull
-request; [CONTRIBUTING.md](CONTRIBUTING.md) says how.
+A security issue goes through [SECURITY.md](SECURITY.md). Anything else is an issue or a pull request; [CONTRIBUTING.md](CONTRIBUTING.md) says how.

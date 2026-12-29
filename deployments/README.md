@@ -1,32 +1,18 @@
 # Deployment records
 
-Each deployment of 6529 Approvals has one record here, a JSON file named after the network and the
-version in the salt name: `sepolia-v2.json` and `mainnet-v2.json` for the build whose salt name is
-`6529chain.approvals.v2`. Sepolia has two records: [`sepolia-v2.json`](sepolia-v2.json), the
-MIT build of version 2, and [`sepolia-v1.json`](sepolia-v1.json), version 1, kept as history. Mainnet has
-none: the contract is not deployed there ([docs/deployments.md](../docs/deployments.md)).
+Each deployment of 6529 Approvals has one record here, a JSON file named after the network and the version in the salt name: `sepolia-v2.json` and `mainnet-v2.json` for the build whose salt name is `6529chain.approvals.v2`. Sepolia has two records: [`sepolia-v2.json`](sepolia-v2.json), the MIT build of version 2, and [`sepolia-v1.json`](sepolia-v1.json), version 1, kept as history. Mainnet has none: the contract is not deployed there ([docs/deployments.md](../docs/deployments.md)).
 
-The [Apache 2.0 build](../docs/deployments.md) uses the same salt and a different address.
-It has no deployment record. Give a later deployment its own file even if it reuses a salt.
+The [Apache 2.0 build](../docs/deployments.md) uses the same salt and a different address. It has no deployment record. Give a later deployment its own file even if it reuses a salt.
 
-The operator writes the record in step 8 of [docs/deploying.md](../docs/deploying.md) and commits
-it with the Transaction Builder files and the update to `docs/deployments.md`. Keep what the
-operator wrote. Add a later fact, such as an Etherscan verification, as a new field in a commit of
-its own, with its date.
+The operator writes the record in step 8 of [docs/deploying.md](../docs/deploying.md) and commits it with the Transaction Builder files and the update to `docs/deployments.md`. Keep what the operator wrote. Add a later fact, such as an Etherscan verification, as a new field in a commit of its own, with its date.
 
 ## Public repository
 
-On 26 December 2026 the public repository moved to
-[6529-Collections/6529-approvals](https://github.com/6529-Collections/6529-approvals).
-Both Sepolia records retain the repository name the operator recorded at deployment.
-Their `contract.tagCommit` values belong to the unpublished development history.
+On 26 December 2026 the public repository moved to [6529-Collections/6529-approvals](https://github.com/6529-Collections/6529-approvals). Both Sepolia records retain the repository name the operator recorded at deployment. Their `contract.tagCommit` values belong to the unpublished development history.
 
 ## What a record holds
 
-A record holds two kinds of fact. Chain facts, such as the address, the code hash, the transaction
-and the block, anyone can check against the chain. Process facts, such as the approved values, the
-command and the checks run, are the operator's statement, and the chain cannot confirm them. The
-`$comment` says so.
+A record holds two kinds of fact. Chain facts, such as the address, the code hash, the transaction and the block, anyone can check against the chain. Process facts, such as the approved values, the command and the checks run, are the operator's statement, and the chain cannot confirm them. The `$comment` says so.
 
 | Field | Holds |
 | --- | --- |
@@ -48,28 +34,19 @@ command and the checks run, are the operator's statement, and the chain cannot c
 | `deployment.notes` | Anything else the operator saw or did not do, such as a step of the guide that was not run, or a failed transaction of their own when someone else deployed the same salt and build first |
 | `testCalls` | Optional. Approvals the operator sent to a test deployment, read back from the chain |
 
-With no tag, `contract.tag` is null and `contract.tagCommit` is the commit that was built. The two
-Sepolia records name commits of the development record, which is not published: see
-[docs/security/reviews.md](../docs/security/reviews.md).
+With no tag, `contract.tag` is null and `contract.tagCommit` is the commit that was built. The two Sepolia records name commits of the development record, which is not published: see [docs/security/reviews.md](../docs/security/reviews.md).
 
-For each call, `testCalls` holds the wallet, inputs, `changeId`, transaction, block, log index,
-topics, data, code facts, mapping root, slot, stored word, what `approved` returns, and gas used.
+For each call, `testCalls` holds the wallet, inputs, `changeId`, transaction, block, log index, topics, data, code facts, mapping root, slot, stored word, what `approved` returns, and gas used.
 
 For each transaction, `python tools/live_check.py` expects one log from the contract and compares its topics and data with the record. It also compares the word at the recorded slot and the result of `approved`. The checker does not compare gas used, transaction or log indexes, or the receipt's block number. For a [fallback receipt](../docs/testing.md#live-networks), it also checks the transaction hash, block hash and success status.
 
-The Sepolia v2 record also has `safeTests` for 24 December 2026. It lists the test Safes,
-their owners, thresholds and creation transactions, the simulation results and the two
-transactions that reverted. Match each reverted transaction to the successful call in
-`testCalls.calls` by `safeTxHash`. The Ethereum transaction hashes differ.
+The Sepolia v2 record also has `safeTests` for 24 December 2026. It lists the test Safes, their owners, thresholds and creation transactions, the simulation results and the two transactions that reverted. Match each reverted transaction to the successful call in `testCalls.calls` by `safeTxHash`. The Ethereum transaction hashes differ.
 
-The top-level `sourceVerification` field gives the later results and their date.
-`deployment.sourceVerification` keeps the results at deployment.
+The top-level `sourceVerification` field gives the later results and their date. `deployment.sourceVerification` keeps the results at deployment.
 
 ## Format
 
-The values below are placeholders, apart from the compiler settings, the runtime length, the
-factory and the salt, which are the current build's. Every hash and address is written in full, as
-hex with `0x`.
+The values below are placeholders, apart from the compiler settings, the runtime length, the factory and the salt, which are the current build's. Every hash and address is written in full, as hex with `0x`.
 
 ```json
 {
@@ -125,6 +102,4 @@ hex with `0x`.
 }
 ```
 
-For a deployment from a Safe, `deployment.forge.command` names the `deployData(bytes32)` call that
-printed the data, and `deployment.sender` is the Safe. `deployment.checkedAfter` gives the Safe
-transaction hash of the `ExecutionSuccess` event with the checks of step 6.
+For a deployment from a Safe, `deployment.forge.command` names the `deployData(bytes32)` call that printed the data, and `deployment.sender` is the Safe. `deployment.checkedAfter` gives the Safe transaction hash of the `ExecutionSuccess` event with the checks of step 6.
