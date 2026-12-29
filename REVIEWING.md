@@ -21,7 +21,7 @@ Start with [STUDY.md](STUDY.md): what the contract does, who can call it, what t
 
 `tools/prove_runtime.py` holds each path to the reviewed runtime's count of instructions. Its witnesses, concrete calls of every function, keep a path no call can take from counting as proof.
 
-As of 11 December 2026, the 6529 chain's specification is not published. A proposal for the chain's first reader describes the caller's code facts and the two mappings, and is not adopted. Until the chain's rules carry them, the code in `src/Approvals.sol` defines them.
+The contract defines the caller's code facts and the two storage mappings. Compare [the validator's proof rules](STUDY.md#what-the-chain-reads) with the deployed build and check [whether the network accepts approvals](https://gateway.6529.io/v1/approvals).
 
 ## Run it
 
