@@ -11,7 +11,7 @@ You are testing the contract's second version. With each approval it also record
 | Approvals contract on Sepolia | `0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e` |
 | Chain | Sepolia, chain ID 11155111 |
 
-Before you start, open the address on a Sepolia block explorer, such as `https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e`. It must show a contract. [Blockscout and Sourcify](docs/deployments.md#sepolia-version-2) verified the source on 24 December 2026. If the page shows no code, check the network and address. A call to an address without code succeeds and does nothing.
+Before you start, open the address on a Sepolia block explorer, such as `https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e`. It must show a contract. [Blockscout, Sourcify and Etherscan](docs/deployments.md#sepolia-version-2) have verified the source. If the page shows no code, check the network and address. A call to an address without code succeeds and does nothing.
 
 The first version has run on Sepolia at `0x9B34487efDC7796998AB13635B832dD83b2b6b5E` since 30 November 2026. It keeps its own records, and its event has no data. Do not use it for these tests: a call made there records nothing in the second version.
 

@@ -42,7 +42,7 @@ For each transaction, `python tools/live_check.py` expects one log from the cont
 
 The Sepolia v2 record also has `safeTests` for 24 December 2026. It lists the test Safes, their owners, thresholds and creation transactions, the simulation results and the two transactions that reverted. Match each reverted transaction to the successful call in `testCalls.calls` by `safeTxHash`. The Ethereum transaction hashes differ.
 
-The top-level `sourceVerification` field gives the later results and their date. `deployment.sourceVerification` keeps the results at deployment.
+The top-level `sourceVerification` field gives the later result and verification date for each service. `deployment.sourceVerification` keeps the results at deployment.
 
 ## Format
 
