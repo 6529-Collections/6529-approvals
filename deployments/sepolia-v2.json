@@ -593,17 +593,23 @@
     ]
   },
   "sourceVerification": {
-    "date": "2026-12-24",
+    "date": "2026-12-29",
     "sourcify": {
       "creationMatch": "exact_match",
       "runtimeMatch": "exact_match",
-      "url": "https://sourcify.dev/server/v2/contract/11155111/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e"
+      "url": "https://sourcify.dev/server/v2/contract/11155111/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e",
+      "date": "2026-12-24"
     },
     "blockscout": {
       "isFullyVerified": true,
-      "url": "https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e?tab=contract"
+      "url": "https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e?tab=contract",
+      "date": "2026-12-24"
     },
-    "etherscan": "not verified"
+    "etherscan": {
+      "date": "2026-12-29",
+      "match": "exact_match",
+      "url": "https://sepolia.etherscan.io/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e#code"
+    }
   },
   "releaseCheck": {
     "tag": "v2.0.0",

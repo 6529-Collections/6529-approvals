@@ -55,7 +55,7 @@ contract VectorsTest is Base {
     function test_signersHashCases() public view {
         uint256 lists;
         while (vm.keyExistsJson(json, string.concat(".signersHashCases[", vm.toString(lists), "]"))) lists++;
-        assertEq(lists, 9);
+        assertEq(lists, 10);
         bytes32[] memory hashes = new bytes32[](lists);
         for (uint256 i = 0; i < lists; i++) {
             string memory p = string.concat(".signersHashCases[", vm.toString(i), "]");
@@ -80,6 +80,41 @@ contract VectorsTest is Base {
                 assertTrue(hashes[j] != hashes[i], "two signer lists share a hash");
             }
         }
+    }
+
+    /// @dev A Safe signs for itself. Changing only the network produces a real log that a
+    /// devnet reader skips and a launch reader keeps for its remaining checks.
+    function test_safeSignsForItsNetwork() public {
+        Case memory c = _load(3);
+        assertEq(c.kind, TRANSACTION);
+        bytes32 txId = vm.parseJsonBytes32(json, _at(3, "inputs.txId"));
+        bytes32 signersHash = keccak256(abi.encodePacked(uint8(0), uint8(3), bytes32(uint256(uint160(c.wallet)))));
+        assertEq(signersHash, vm.parseJsonBytes32(json, _at(3, "inputs.signersHash")));
+        assertEq(signersHash, vm.parseJsonBytes32(json, ".signersHashCases[9].signersHash"));
+
+        bytes32 devnet = vm.parseJsonBytes32(json, ".handlerMustSkip[11].readerNetworkId");
+        bytes32 launch = vm.parseJsonBytes32(json, ".handlerMustSkip[11].continueForNetworkId");
+        assertEq(devnet, c.networkId);
+        assertEq(devnet, vm.parseJsonBytes32(json, ".networks[1].networkId"));
+        assertEq(launch, vm.parseJsonBytes32(json, ".networks[0].networkId"));
+
+        vm.etch(c.wallet, c.code);
+        vm.roll(c.blockNumber);
+        vm.recordLogs();
+        vm.prank(c.wallet);
+        approvals.approveTransaction(launch, txId, signersHash);
+        Vm.Log[] memory logs = vm.getRecordedLogs();
+        assertEq(logs.length, 1);
+        assertEq(logs[0].emitter, address(approvals));
+        assertEq(
+            vm.parseJsonAddress(json, ".handlerMustSkip[11].emitter"), vm.parseJsonAddress(json, ".emitter.address")
+        );
+        assertEq(logs[0].topics, vm.parseJsonBytes32Array(json, ".handlerMustSkip[11].topics"));
+        assertEq(logs[0].data, vm.parseJsonBytes(json, ".handlerMustSkip[11].data"));
+        assertNotEq(logs[0].topics[2], devnet);
+        assertEq(logs[0].topics[2], launch);
+        assertEq(approvals.approved(c.wallet, devnet, c.changeId), 0);
+        assertEq(approvals.approved(c.wallet, launch, c.changeId), c.blockNumber);
     }
 
     /// @dev Every case, made on the contract, gives exactly the file's bytes.

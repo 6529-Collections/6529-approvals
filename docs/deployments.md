@@ -1,20 +1,12 @@
 # Deployments
 
-Version 2 of 6529 Approvals has run on Sepolia since 10 December 2026
-and version 1 since 30 November 2026. Neither runs on Ethereum mainnet. The 6529 chain
-reads no approvals from Ethereum yet.
+Version 2 of 6529 Approvals has run on Sepolia since 10 December 2026 and version 1 since 30 November 2026. Neither runs on Ethereum mainnet. The 6529 chain reads no approvals from Ethereum yet.
 
-The commits in the deployment records come from the [unpublished development history](security/reviews.md).
-To reproduce Sepolia v2, use the [public source before the license change](https://github.com/6529-Collections/6529-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1).
+The commits in the deployment records come from the [unpublished development history](security/reviews.md). To reproduce Sepolia v2, use the [public source before the license change](https://github.com/6529-Collections/6529-approvals/tree/39f0cddef103be7d30fa92982cfefbcb76d502d1).
 
 ## Where the current build goes
 
-The Apache 2.0 build has no deployment. Changing the SPDX line changes the compiler metadata,
-init code hash, CREATE2 address and code hash. The address below is a prediction for chains where the CREATE2 deployer
-`0x4e59b44847b379578588920cA78FbF26c0B4956C` has its canonical code. It uses one salt name on
-every network, so Sepolia and Ethereum mainnet get the same address and code hash. Anyone can
-compute these values from the source with step 3 of
-[deploying.md](deploying.md#3-compare-your-build-with-the-record).
+The Apache 2.0 build has no deployment. Changing the SPDX line changes the compiler metadata, init code hash, CREATE2 address and code hash. The address below is a prediction for chains where the CREATE2 deployer `0x4e59b44847b379578588920cA78FbF26c0B4956C` has its canonical code. It uses one salt name on every network, so Sepolia and Ethereum mainnet get the same address and code hash. Anyone can compute these values from the source with step 3 of [deploying.md](deploying.md#3-compare-your-build-with-the-record).
 
 | | |
 | --- | --- |
@@ -26,17 +18,11 @@ compute these values from the source with step 3 of
 | Sepolia | Not deployed. [Version 2](#sepolia-version-2) uses the earlier MIT source. |
 | Ethereum mainnet | Not deployed |
 
-At a release tag, this table is the published copy of these values. An operator reads it on GitHub
-at the tag and checks it against the release record before deploying.
+At a release tag, this table is the published copy of these values. An operator reads it on GitHub at the tag and checks it against the release record before deploying.
 
-A change to the source, the compiler or its settings changes the init code, and so the address and
-the code hash. `test/Deploy.t.sol` checks the build against its constants.
-`python tools/check_addresses.py` checks the documents. The Transaction Builder
-files follow the recorded Sepolia deployment until a new one replaces it.
+A change to the source, the compiler or its settings changes the init code, and so the address and the code hash. `test/Deploy.t.sol` checks the build against its constants. `python tools/check_addresses.py` checks the documents. The Transaction Builder files follow the recorded Sepolia deployment until a new one replaces it.
 
-Each deployment adds a record to [`deployments/`](../deployments/README.md) and a section here
-with the chain, the address, the code hash, the transaction, the block, and the source
-verification on Sourcify, Blockscout and Etherscan.
+Each deployment adds a record to [`deployments/`](../deployments/README.md) and a section here with the chain, the address, the code hash, the transaction, the block, and the source verification on Sourcify, Blockscout and Etherscan.
 
 ## Sepolia, version 2
 
@@ -49,24 +35,15 @@ verification on Sourcify, Blockscout and Etherscan.
 | Block | 12,310,538, 10 December 2026 at 18:14 UTC |
 | Gas used | 1,836,947, under Sepolia's Glamsterdam rules |
 | Deployer | `0x26A3f4505145b5E6164260cc868e50ddd9863697`, a shared 6529 test key with no power over the contract, which has no owner |
-| Source verification | On 24 December 2026, [Sourcify](https://sourcify.dev/server/v2/contract/11155111/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e) matched the creation and runtime code exactly. [Blockscout](https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e?tab=contract) reports full verification. Etherscan remains unverified. |
+| Source verification | On 24 December 2026, [Sourcify](https://sourcify.dev/server/v2/contract/11155111/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e) matched the creation and runtime code exactly. [Blockscout](https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e?tab=contract) reports full verification. On 29 December 2026, [Etherscan](https://sepolia.etherscan.io/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e#code) reported an exact match for the MIT build. |
 
-The record is [`deployments/sepolia-v2.json`](../deployments/sepolia-v2.json). The chain shows the
-deployment's inputs and result: the CREATE2 deployer received the salt and the init code, and the
-contract is at the address they predict, with the code hash above. A second provider's endpoint
-gave the same code hash at that block. How the deployment was run is the operator's statement in
-the record. It was not a full run of [deploying.md](deploying.md): there was no release tag and no
-release record.
+The record is [`deployments/sepolia-v2.json`](../deployments/sepolia-v2.json). The chain shows the deployment's inputs and result: the CREATE2 deployer received the salt and the init code, and the contract is at the address they predict, with the code hash above. A second provider's endpoint gave the same code hash at that block. How the deployment was run is the operator's statement in the record. It was not a full run of [deploying.md](deploying.md): there was no release tag and no release record.
 
-At Sepolia block 12,405,924 on 24 December 2026, `check(bytes32)` through PublicNode and
-`cast codehash` through Tenderly returned the code hash above for the v2.0.0 build. The
-[record](../deployments/sepolia-v2.json) keeps this check separate from the original deployment.
+At Sepolia block 12,405,924 on 24 December 2026, `check(bytes32)` through PublicNode and `cast codehash` through Tenderly returned the code hash above for the v2.0.0 build. The [record](../deployments/sepolia-v2.json) keeps this check separate from the original deployment.
 
 ### Test approvals
 
-The operator sent four approvals on 10 December 2026, to show the event and the stored word on a
-real network. They use a test network id and approve nothing on a 6529 network. The record gives
-each one's inputs, topics, data, slot and stored word.
+The operator sent four approvals on 10 December 2026, to show the event and the stored word on a real network. They use a test network id and approve nothing on a 6529 network. The record gives each one's inputs, topics, data, slot and stored word.
 
 | Caller | Function | Block | Event data | Stored under | `approved` returns | Gas used |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -75,16 +52,11 @@ each one's inputs, topics, data, slot and stored word.
 | The same Safe | `approveValidatorKeys` | 12,310,551 | `0xab608060` | slot root 0 | 12,310,551 | 165,222 |
 | The same Safe | `approveProposal` | 12,310,552 | `0xab608060` | slot root 0 | 12,310,552 | 165,244 |
 
-`0xab608060` is the Safe proxy's code facts: 171 bytes of code (`0xab`) that begin `0x608060`. The
-gas figures are whole transactions under Sepolia's Glamsterdam rules; a Safe's includes the Safe's
-own execution. [gas.md](gas.md) compares them with mainnet's rules.
+`0xab608060` is the Safe proxy's code facts: 171 bytes of code (`0xab`) that begin `0x608060`. The gas figures are whole transactions under Sepolia's Glamsterdam rules; a Safe's includes the Safe's own execution. [gas.md](gas.md) compares them with mainnet's rules.
 
 ### Safe thresholds on 24 December 2026
 
-Three Safe v1.4.1 wallets each called all three functions with the
-[example inputs](../testing/transaction-builder/). Each successful call used exactly the threshold
-number of signatures. For each approval, the event named the Safe and `approved` returned the block
-number below. Each block number links to the transaction.
+Three Safe v1.4.1 wallets each called all three functions with the [example inputs](../testing/transaction-builder/). Each successful call used exactly the threshold number of signatures. For each approval, the event named the Safe and `approved` returned the block number below. Each block number links to the transaction.
 
 | Safe | `approveTransaction` | `approveValidatorKeys` | `approveProposal` | `approveTransaction` with one signature missing |
 | --- | --- | --- | --- | --- |
@@ -92,20 +64,13 @@ number below. Each block number links to the transaction.
 | [2-of-3](https://eth-sepolia.blockscout.com/address/0xBB11e6aCb5B58BdfBB946963971a9912e0719056) | [12,405,858](https://eth-sepolia.blockscout.com/tx/0xc07dcd777722057dab4a05995341a45f774417afa937e328806f23e141aa2679) | [12,405,860](https://eth-sepolia.blockscout.com/tx/0x288d6602d25851a547a9f63abc59a9af32f7ecc84a88ff1eaba6b1e3ba3fa97f) | [12,405,861](https://eth-sepolia.blockscout.com/tx/0x3b516f41ef91a52aeb03f9ff78bb0a4273b58c49ff92fafe8c12e2cd0ba5618a) | [12,405,856](https://eth-sepolia.blockscout.com/tx/0xd482e3aac3f905acf8be855e6ec6aee6c2dd93a0e047a03c3509cb5324056b4f) |
 | [3-of-5](https://eth-sepolia.blockscout.com/address/0x5DB60df5621E633590368111c0385112D27652ab) | [12,405,863](https://eth-sepolia.blockscout.com/tx/0xd5552452d5af5936def8385f75e6d2ff0c37013c6b738116141fb05837a19392) | [12,405,864](https://eth-sepolia.blockscout.com/tx/0x0dc540e2eeefd047074ddb749eaeb0660a8af006fa448d924572a31b702cfdfc) | [12,405,865](https://eth-sepolia.blockscout.com/tx/0x3fc8b9a33474da93961d827a24f7ac7619775ee8e0fb6f00714181d7a4daa6bb) | [12,405,862](https://eth-sepolia.blockscout.com/tx/0xa17b8fc54055b8360db90d373e465ef2c0ed3ae506ecce0a34e2f68aa4865ff6) |
 
-Each of the three owners signed once for the 1-of-3 Safe. Each possible pair signed once for the
-2-of-3 Safe. The same three owners signed all three calls for the 3-of-5 Safe.
+Each of the three owners signed once for the 1-of-3 Safe. Each possible pair signed once for the 2-of-3 Safe. The same three owners signed all three calls for the 3-of-5 Safe.
 
-With one signature missing, each Safe rejected each of the three calls in simulation with
-`GS020`. The two transactions sent below threshold reverted on Sepolia. Neither emitted a log
-or recorded an approval. Each Safe's nonce stayed at zero. The same Safe transaction then
-succeeded with the missing signature. The [record](../deployments/sepolia-v2.json) gives the
-Safe transaction hashes and signers for both attempts.
+With one signature missing, each Safe rejected each of the three calls in simulation with `GS020`. The two transactions sent below threshold reverted on Sepolia. Neither emitted a log or recorded an approval. Each Safe's nonce stayed at zero. The same Safe transaction then succeeded with the missing signature. The [record](../deployments/sepolia-v2.json) gives the Safe transaction hashes and signers for both attempts.
 
 ## Sepolia, version 1
 
-Version 1 recorded the caller's address and nothing about its code. It stays on Sepolia, and
-nothing reads it. A reader of version 2 skips its event, whose first topic is
-`0xbd9189285dd46303d473d615ccdbe081a34d3524861c59e294f002a06cb5c889`.
+Version 1 recorded the caller's address and nothing about its code. It stays on Sepolia, and nothing reads it. A reader of version 2 skips its event, whose first topic is `0xbd9189285dd46303d473d615ccdbe081a34d3524861c59e294f002a06cb5c889`.
 
 | | |
 | --- | --- |
