@@ -135,6 +135,8 @@ is a node's estimate with the code placed by a state override.
 
 ## The gas snapshot
 
+The `VectorsTest` figures include the cost of reading and parsing the whole JSON fixture. Adding the Safe signer list and the reader network ids increases that cost even for tests that read only one field. The new network test also makes a separate approval call. These changes leave the contract and its gas costs unchanged.
+
 `.gas-snapshot` holds the gas of every unit test, as `forge snapshot` writes it. CI runs
 
 ```bash

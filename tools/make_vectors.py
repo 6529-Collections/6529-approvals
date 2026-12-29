@@ -139,6 +139,7 @@ def signers_hash_cases():
         ),
         ("key type A: the co-signer as a key wallet", [e(0, 1, key_a), e(2, 1, safe_b)]),
         ("key type B: the same co-signer as a contract wallet", [e(0, 1, key_a), e(2, 3, safe_b)]),
+        ("one entry: the calling Safe as entry 0", [e(0, 3, safe)]),
     ]
     out = []
     for name, entries in lists:
@@ -148,8 +149,8 @@ def signers_hash_cases():
 
 
 def must_skip(address, good):
-    """Logs the contract never emits, which the chain's approvals handler must skip. Each is one
-    change to a good case."""
+    """Logs a reader on the example's network must skip. A call for another network can
+    produce a real log that passes the network check there."""
     t = good["topics"]
     d = good["data"]
     other_net = NETWORKS[1][1] if t[2] == NETWORKS[0][1] else NETWORKS[0][1]
@@ -173,7 +174,13 @@ def must_skip(address, good):
         ("a zero changeId", address, [t[0], t[1], t[2], "0x" + "00" * 32], d),
         ("emitted by another contract", "0x" + keccak256(b"approvals vectors: another contract")[-40:], t, d),
     ]
-    return [{"why": why, "emitter": e, "topics": topics, "data": data} for why, e, topics, data in cases]
+    logs = []
+    for why, emitter_address, topics, data in cases:
+        log = {"why": why, "emitter": emitter_address, "topics": topics, "data": data}
+        if topics[2] == other_net:
+            log.update(readerNetworkId=t[2], continueForNetworkId=other_net)
+        logs.append(log)
+    return logs
 
 
 def code_facts_examples():
@@ -238,7 +245,7 @@ def build():
             mapping_root = WITHOUT_CODE if facts == 0 else WITH_CODE
             block = blocks[(i + kind) % len(blocks)]
             if kind == 1:
-                signers = lists[(2, 4, 0, 3)[i]]
+                signers = lists[(2, 4, 0, 9)[i]]
                 tx_id = tx_ids[i]
                 inputs = {
                     "networkId": net, "wallet": wallet, "txId": tx_id,

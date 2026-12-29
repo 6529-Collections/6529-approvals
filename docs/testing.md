@@ -118,11 +118,11 @@ block number alone, and `approved` gives the low 64 bits of the word under slot 
 nine from callers with code and three from callers without. Beside its inputs, calldata and
 topics, each case gives the caller's code as `callerCode`, its `callerCodeFacts`, the event's
 `data`, the `mappingRoot`, the `slot` and the `word`. It also gives `emptySlot`, the same key
-under the other mapping, which the call leaves at zero. The file holds 9 signer lists as well,
-8 `codeFactsExamples`, one for each shape of caller's code, and 16 `handlerMustSkip` logs. The
-contract never emits those 16, and the 6529 chain's handler must skip them; one is the first
-version's event, which has no data. `VectorsTest` deploys the contract through the CREATE2
-deployer with the one salt, makes each case and compares every value with the file.
+under the other mapping, which the call leaves at zero. `VectorsTest` deploys the contract through the CREATE2 deployer with the one salt, makes each call and checks the event and storage against the file.
+
+The file also holds 10 signer lists and 8 examples of caller code in `codeFactsExamples`. In the Safe's transaction example, entry 0 is the calling Safe itself (role 0, key type 3). The test hashes that entry and checks it against the call's `signersHash`. The other transaction examples test the bytes the contract records even when the caller is absent from the list.
+
+The 16 logs in `handlerMustSkip` are examples for a devnet event reader. One is a real log the contract can emit for another network. In that example, `readerNetworkId` names the devnet that must skip it. The launch network in `continueForNetworkId` matches topic 2, so a reader there would continue its checks. `test_safeSignsForItsNetwork` makes the launch call and checks the log and the separate results of `approved` on both networks. The [proposed first reader](../STUDY.md#how-a-safe-uses-it) uses storage proofs and reads no events.
 
 [`test/snapshots/Approvals.storage.json`](../test/snapshots/Approvals.storage.json) records the
 two mappings, `withCode` at slot 0 and `withoutCode` at slot 1, each a

@@ -54,7 +54,8 @@ Sepolia records name commits of the development record, which is not published: 
 
 For each call, `testCalls` holds the wallet, inputs, `changeId`, transaction, block, log index,
 topics, data, code facts, mapping root, slot, stored word, what `approved` returns, and gas used.
-`python tools/live_check.py` compares them with the chain.
+
+For each transaction, `python tools/live_check.py` expects one log from the contract and compares its topics and data with the record. It also compares the word at the recorded slot and the result of `approved`. The checker does not compare gas used, transaction or log indexes, or the receipt's block number. For a [fallback receipt](../docs/testing.md#live-networks), it also checks the transaction hash, block hash and success status.
 
 The Sepolia v2 record also has `safeTests` for 24 December 2026. It lists the test Safes,
 their owners, thresholds and creation transactions, the simulation results and the two

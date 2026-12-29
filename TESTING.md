@@ -174,17 +174,15 @@ this version under the Glamsterdam rules Sepolia runs. It does not give the cost
 today, which runs other rules ([docs/gas.md](docs/gas.md)). Receipts from the first version do
 not carry over: this version does more work in each call.
 
-Then read the stored number: call `approved` with your Safe's address, the network id and the
-`changeId`. With `cast` and a Sepolia RPC endpoint of your own:
+To check the stored block number with `cast`, set `SAFE` to your Safe's address and `SEPOLIA_RPC_URL` to your Sepolia endpoint. Set `CHANGE_ID` to the `changeId` in the row for the file you executed. For a batch, repeat the check for each file.
 
 ```bash
-cast call 0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e "approved(address,bytes32,bytes32)(uint64)" $SAFE 0x1111111111111111111111111111111111111111111111111111111111111111 0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8 --rpc-url $SEPOLIA_RPC_URL
+cast call 0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e "approved(address,bytes32,bytes32)(uint64)" "$SAFE" 0x1111111111111111111111111111111111111111111111111111111111111111 "$CHANGE_ID" --rpc-url "$SEPOLIA_RPC_URL"
 ```
 
-It prints the block number of your approval, or 0 if your Safe has not made it. `approved` shows
-only a call from an account that had code when it called, as your Safe has. A call from an
-account without code, such as a browser wallet's own, is recorded apart and prints 0 here:
-[What is recorded but does not count](#what-is-recorded-but-does-not-count) says more. To compute a
+For a successful approval, the number must match the block number on your transaction receipt. A different block can mean you looked up an earlier approval. A result of 0 means the contract has no record for that Safe, network id and `changeId` in its mapping for callers with code. A call from a browser wallet without code goes into a [separate mapping](#what-is-recorded-but-does-not-count) and also gives 0 here.
+
+To compute a
 `changeId` yourself, without an endpoint, set `TX_ID`, `SIGNERS_HASH`, `AUTHORIZATION_DIGEST` and
 `APPROVAL_DIGEST` to the values in your file and run:
 
@@ -200,7 +198,7 @@ cast keccak $(cast concat-hex 0x03 $APPROVAL_DIGEST)
 | --- | --- |
 | The same file again, from the same Safe | `AlreadyApproved()`, `0x101f817a` |
 | One of the calls as a delegate call, operation 1 | `DelegateCallRefused()`, `0x6825609c` |
-| A call with a value of zero, `0x0000...0000` | `ZeroArgument()`, `0xb7852ebb` |
+| A call with a zero `bytes32` argument | `ZeroArgument()`, `0xb7852ebb` |
 
 Safe{Wallet} estimates gas before you execute, and a call that fails makes the estimate fail.
 Expect Safe{Wallet} to warn you at that point. If you execute it anyway, with the Safe
@@ -224,7 +222,7 @@ and the failed call uses its nonce.
   with the Transaction Builder. Report the operation Safe{Wallet} shows for your batch. If you
   use a tool that lets you set the operation, such as the Safe{Core} SDK, propose one of the
   calls with operation 1.
-- A zero value: the test files hold none. Check it without sending anything, with
+- A zero `bytes32` argument. The test files send zero ETH and use nonzero arguments. Check it without sending anything, with
   `0x0000000000000000000000000000000000000000000000000000000000000000` as the
   `approvalDigest`:
 
