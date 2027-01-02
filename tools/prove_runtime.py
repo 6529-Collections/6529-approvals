@@ -1210,6 +1210,8 @@ def main(argv: list[str]) -> int:
     source.add_argument("--rpc", help="read the runtime at --address through this JSON-RPC endpoint")
     parser.add_argument("--address", help="the contract's address, which its code compares ADDRESS with")
     args = parser.parse_args(argv)
+    if args.address is not None and not (args.code_file or args.rpc):
+        parser.error("--address needs --code-file or --rpc")
     if args.code_file or args.rpc:
         if not args.address:
             parser.error("--address is needed with --code-file or --rpc")
