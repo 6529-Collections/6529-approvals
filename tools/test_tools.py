@@ -5001,6 +5001,94 @@ class LiveCheckTest(unittest.TestCase):
         self.assertEqual(len(calls), 3)
         self.assertIn("HTTP 503", str(raised))
 
+    def live_with_replies(self, replies: list):
+        """Run main() with a sequence of replies; the last one repeats. Returns the exit code,
+        the number of requests, the waits and stderr."""
+        from unittest import mock
+
+        sent: list = []
+        waits: list = []
+
+        def answer(request, timeout):
+            reply = replies[min(len(sent), len(replies) - 1)]
+            sent.append(request)
+            if isinstance(reply, BaseException):
+                raise reply
+            return io.BytesIO(reply)
+
+        err = io.StringIO()
+        with (
+            mock.patch.object(live_check.urllib.request, "urlopen", answer),
+            mock.patch.object(live_check.time, "sleep", waits.append),
+            contextlib.redirect_stderr(err),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            code = live_check.main(["--sepolia-rpc", "http://example.invalid", "--mainnet-rpc", "http://example.invalid"])
+        return code, len(sent), waits, err.getvalue()
+
+    def test_a_dropped_connection_or_cut_reply_is_sent_again_and_exits_2(self) -> None:
+        import http.client
+
+        errors = [
+            http.client.RemoteDisconnected("Remote end closed connection without response"),
+            http.client.IncompleteRead(b'{"jsonrpc":', 11),
+            ConnectionResetError("connection reset"),
+            b'{"result":"\xff"}',
+        ]
+        for error in errors:
+            with self.subTest(error=error):
+                code, sent, waits, err = self.live_with_replies([error])
+                self.assertEqual((code, sent, waits), (2, 3, [2, 4]))
+                self.assertIn("live_check: an endpoint could not be read: eth_chainId:", err)
+
+    def test_a_dropped_connection_followed_by_a_reply_returns_the_reply(self) -> None:
+        import http.client
+        from unittest import mock
+
+        replies = [http.client.RemoteDisconnected("closed"), io.BytesIO(b'{"jsonrpc":"2.0","id":1,"result":"0xaa36a7"}')]
+
+        def answer(request, timeout):
+            reply = replies.pop(0)
+            if isinstance(reply, BaseException):
+                raise reply
+            return reply
+
+        with mock.patch.object(live_check.urllib.request, "urlopen", answer), mock.patch.object(live_check.time, "sleep", lambda _: None):
+            self.assertEqual(live_check.endpoint("http://example.invalid")("eth_chainId", []), "0xaa36a7")
+        self.assertEqual(replies, [])
+
+    def test_a_reply_without_a_chain_id_exits_2(self) -> None:
+        replies = [
+            b'{"jsonrpc":"2.0","id":1}',
+            b'{"jsonrpc":"2.0","id":1,"result":null}',
+            b'{"jsonrpc":"2.0","id":1,"result":"not hex"}',
+            b'{"jsonrpc":"2.0","id":1,"result":1}',
+            b'[]',
+            b'null',
+            b'"result"',
+            b'{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"invalid params"}}',
+        ]
+        for reply in replies:
+            with self.subTest(reply=reply):
+                code, sent, waits, err = self.live_with_replies([reply])
+                self.assertEqual((code, sent, waits), (2, 1, []))
+                self.assertIn("live_check: an endpoint could not be read: eth_chainId:", err)
+
+    def test_only_receipts_and_blocks_may_be_null(self) -> None:
+        from unittest import mock
+
+        def answer(request, timeout):
+            return io.BytesIO(b'{"jsonrpc":"2.0","id":1,"result":null}')
+
+        rpc = live_check.endpoint("http://example.invalid")
+        with mock.patch.object(live_check.urllib.request, "urlopen", answer):
+            for method in ("eth_getTransactionReceipt", "eth_getBlockByNumber"):
+                with self.subTest(method=method):
+                    self.assertIsNone(rpc(method, []))
+            for method in ("eth_getCode", "eth_call", "eth_estimateGas"):
+                with self.subTest(method=method), self.assertRaises(live_check.EndpointError):
+                    rpc(method, [])
+
     def test_the_mainnet_override_is_the_code_whose_hash_was_checked(self) -> None:
         seen: list = []
         live_check.run(self.RECORD, self.fake("0x6080", seen=seen), self.fake("0x", chain=1))
