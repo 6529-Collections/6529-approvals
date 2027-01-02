@@ -97,10 +97,34 @@ def problems(found: collections.Counter, rows: dict[Key, int]) -> list[str]:
     return out
 
 
-def main() -> int:
-    proc = subprocess.run(
-        ["slither", ".", "--json", "-"], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL
+def location_hides_findings(root: pathlib.Path) -> bool:
+    """Whether Slither would treat every source file in this checkout as filtered or a dependency."""
+    config = json.loads((ROOT / "slither.config.json").read_text(encoding="utf-8"))
+    prefix = root.as_posix().rstrip("/") + "/"
+    filters = config.get("filter_paths") or ""
+    if any(re.search(pattern, prefix) for pattern in filters.split(",") if pattern):
+        return True
+    return bool(config.get("exclude_dependencies")) and any(
+        part in ("lib", "node_modules") for part in root.parts
     )
+
+
+def main() -> int:
+    if location_hides_findings(ROOT):
+        print(
+            f"check_slither: Slither would hide findings because of the checkout's location: {ROOT}. "
+            "Use another checkout folder whose path does not match the filters in slither.config.json "
+            "and has no lib or node_modules folder.",
+            file=sys.stderr,
+        )
+        return 2
+    try:
+        proc = subprocess.run(
+            ["slither", ".", "--json", "-"], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL
+        )
+    except OSError as error:
+        print(f"check_slither: Slither cannot run: {error}", file=sys.stderr)
+        return 2
     try:
         report = json.loads(proc.stdout)
     except json.JSONDecodeError:
