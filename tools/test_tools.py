@@ -5451,6 +5451,25 @@ class LiveCheckTest(unittest.TestCase):
         self.assertEqual(len(sepolia["testCalls"]), len(live_check.recorded_calls(record)))
 
 
+class RuntimeAddressTest(unittest.TestCase):
+    def test_an_address_alone_is_refused_before_reading_the_build(self) -> None:
+        from unittest import mock
+
+        for arguments in (
+            ["--address", "0x0000000000000000000000000000000000000001"],
+            ["--address="],
+        ):
+            with self.subTest(arguments=arguments):
+                out, err = io.StringIO(), io.StringIO()
+                with mock.patch.object(prove_runtime, "build_runtime", side_effect=AssertionError("the build was read")):
+                    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                        with self.assertRaises(SystemExit) as raised:
+                            prove_runtime.main(arguments)
+                self.assertEqual((raised.exception.code, out.getvalue()), (2, ""))
+                self.assertIn("--address needs --code-file or --rpc", err.getvalue())
+
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--weakened"]:
         weakened_process()
