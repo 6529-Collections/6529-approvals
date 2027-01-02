@@ -5451,6 +5451,82 @@ class LiveCheckTest(unittest.TestCase):
         self.assertEqual(len(sepolia["testCalls"]), len(live_check.recorded_calls(record)))
 
 
+class CheckerDiagnosticsTest(unittest.TestCase):
+    def run_slither(self, root: str, error: OSError | None = None):
+        from unittest import mock
+
+        out, err = io.StringIO(), io.StringIO()
+        report = json.dumps({"success": True, "results": {"detectors": []}})
+        with contextlib.ExitStack() as stack:
+            # Keep reading the real configuration while changing only the checkout's location.
+            real_config = (check_slither.ROOT / "slither.config.json").read_text(encoding="utf-8")
+            directory = stack.enter_context(tempfile.TemporaryDirectory())
+            fake = pathlib.Path(directory) / root.lstrip("/")
+            fake.mkdir(parents=True, exist_ok=True)
+            (fake / "slither.config.json").write_text(real_config, encoding="utf-8")
+            triage = fake / "triage.md"
+            triage.write_text("", encoding="utf-8")
+            stack.enter_context(mock.patch.object(check_slither, "ROOT", fake))
+            stack.enter_context(mock.patch.object(check_slither, "TRIAGE", triage))
+            run = stack.enter_context(
+                mock.patch.object(
+                    check_slither.subprocess,
+                    "run",
+                    side_effect=error,
+                    return_value=subprocess.CompletedProcess(["slither"], 0, stdout=report, stderr=""),
+                )
+            )
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                status = check_slither.main()
+        return status, out.getvalue(), err.getvalue(), run.call_count
+
+    def run_direct(self, root: str) -> bool:
+        return check_slither.location_hides_findings(pathlib.PurePosixPath("/" + root))
+
+    def test_dependency_and_filtered_checkout_paths(self) -> None:
+        for root in (
+            "latest/6529-approvals",
+            "contest/6529-approvals",
+            "var/lib/jenkins/workspace/6529-approvals",
+            "node_modules/6529-approvals",
+            "test/6529-approvals",
+            "script/6529-approvals",
+            "projects/latest",
+            "projects/lib",
+        ):
+            with self.subTest(root=root):
+                self.assertTrue(self.run_direct(root))
+        for root in ("projects/6529-approvals", "library/testing/scripting/6529-approvals"):
+            with self.subTest(root=root):
+                self.assertFalse(self.run_direct(root))
+
+    def test_the_slither_command_explains_a_hidden_checkout(self) -> None:
+        status, out, err, calls = self.run_slither("contest/6529-approvals")
+        self.assertEqual((status, out, calls), (2, "", 0))
+        self.assertIn("checkout's location", err)
+        self.assertIn("Use another checkout folder", err)
+        self.assertNotIn("stale triage", err)
+
+    def test_the_slither_command_runs_in_an_ordinary_checkout(self) -> None:
+        from unittest import mock
+
+        with mock.patch.object(check_slither, "location_hides_findings", create=True, return_value=False):
+            status, out, err, calls = self.run_slither("projects/6529-approvals")
+        self.assertEqual((status, err, calls), (0, "", 1))
+        self.assertIn("0 findings", out)
+
+    def test_slither_that_cannot_start_exits_two(self) -> None:
+        from unittest import mock
+
+        for error in (FileNotFoundError("slither not found"), PermissionError("slither is not executable")):
+            with self.subTest(error=type(error).__name__):
+                with mock.patch.object(check_slither, "location_hides_findings", create=True, return_value=False):
+                    status, out, err, calls = self.run_slither("projects/6529-approvals", error)
+                self.assertEqual((status, out, calls), (2, "", 1))
+                self.assertIn("check_slither: Slither cannot run:", err)
+                self.assertIn(str(error), err)
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--weakened"]:
         weakened_process()
