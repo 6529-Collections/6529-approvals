@@ -32,6 +32,7 @@ endpoint cannot be read.
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import pathlib
@@ -98,16 +99,21 @@ def endpoint(url: str, attempts: int = 3) -> Call:
             except urllib.error.HTTPError as error:
                 # 429 and 5xx can pass; any other status is the request's fault and will not.
                 reply = {"error": f"HTTP {error.code}", "transient": error.code == 429 or error.code >= 500}
-            except (urllib.error.URLError, TimeoutError) as error:
-                reply = {"error": str(error), "transient": True}
-            except json.JSONDecodeError as error:
+            except (OSError, http.client.HTTPException) as error:
+                reply = {"error": str(error) or type(error).__name__, "transient": True}
+            except (json.JSONDecodeError, UnicodeDecodeError) as error:
                 reply = {"error": f"not JSON: {error}", "transient": True}
+            if not isinstance(reply, dict) or not ("error" in reply or "result" in reply):
+                reply = {"error": "not a JSON-RPC response", "transient": False}
             # A public endpoint spreads requests over servers, and one may not have the block yet.
             if "error" not in reply or attempt == attempts - 1 or not retryable(reply):
                 break
             time.sleep(2 * (attempt + 1))
         if "error" in reply:
             raise EndpointError(f"{method}: {reply['error']}")
+        # A missing receipt or block has its own handling in the caller.
+        if reply["result"] is None and method not in ("eth_getTransactionReceipt", "eth_getBlockByNumber"):
+            raise EndpointError(f"{method}: the result is null")
         return reply["result"]
 
     return call
@@ -199,6 +205,17 @@ def recorded_calls(record: dict) -> list[dict]:
     return record.get("testCalls", {}).get("calls", [])
 
 
+def chain_id(call: Call) -> int:
+    """The chain ID an endpoint reports, as a hexadecimal quantity."""
+    value = call("eth_chainId", [])
+    try:
+        if not isinstance(value, str):
+            raise ValueError(value)
+        return int(value, 16)
+    except ValueError:
+        raise EndpointError(f"eth_chainId: not a chain ID: {value!r}") from None
+
+
 def with_receipt_fallback(primary: Call, fallback: Call, record: dict) -> Call:
     """Some Sepolia servers return null for older transactions. Only a missing receipt warrants
     a second lookup. A receipt without an approval log must still fail the check."""
@@ -211,7 +228,7 @@ def with_receipt_fallback(primary: Call, fallback: Call, record: dict) -> Call:
         if method != "eth_getTransactionReceipt" or result is not None:
             return result
         if not checked_chain:
-            if int(fallback("eth_chainId", []), 16) != CHAIN_IDS["Sepolia"]:
+            if chain_id(fallback) != CHAIN_IDS["Sepolia"]:
                 raise EndpointError("the receipt fallback is not on Sepolia")
             checked_chain = True
         receipt = fallback(method, params)
@@ -257,7 +274,7 @@ def read_network(name: str, call: Call, address: str, factory: str, override_cod
     singleton, the recorded test calls, and the estimates. Returns the readings and the code read,
     whose hash is the readings' codeHash. An endpoint of another network is read no further than
     its chain ID. No Safe transaction is estimated unless the singleton holds Safe v1.4.1's code."""
-    out: dict[str, Any] = {"network": name, "chainId": int(call("eth_chainId", []), 16)}
+    out: dict[str, Any] = {"network": name, "chainId": chain_id(call)}
     if out["chainId"] != CHAIN_IDS[name]:
         return out, ""
     # Two blocks behind the newest, which every server behind a public endpoint has.
